@@ -629,16 +629,16 @@ $buildTpQueryUrl = function ($newPage = null, $newPerPage = null, $newSort = nul
                     <!-- Top Category Tabs Strip -->
                     <div
                         style="display: flex; gap: 8px; margin-bottom: 1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; flex-wrap: wrap;">
-                        <a href="<?= $buildTpQueryUrl(1, null, null, 'all') ?>"
+                        <a href="<?= $buildTpQueryUrl(1, null, null, 'all') ?>" rel="nofollow"
                             style="padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: <?= ($categoryTab === 'all') ? '#0f766e' : '#f1f5f9' ?>; color: <?= ($categoryTab === 'all') ? '#ffffff' : '#475569' ?>;">
                             <i class="fa fa-layer-group"></i> All Opportunities
                             (<?= count($rawPlacements) + count($rawInternships) ?>)
                         </a>
-                        <a href="<?= $buildTpQueryUrl(1, null, null, 'tp_slots') ?>"
+                        <a href="<?= $buildTpQueryUrl(1, null, null, 'tp_slots') ?>" rel="nofollow"
                             style="padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: <?= ($categoryTab === 'tp_slots') ? '#0f766e' : '#f1f5f9' ?>; color: <?= ($categoryTab === 'tp_slots') ? '#ffffff' : '#475569' ?>;">
                             <i class="fa fa-school"></i> Verified TP Slots (<?= count($rawPlacements) ?>)
                         </a>
-                        <a href="<?= $buildTpQueryUrl(1, null, null, 'internships') ?>"
+                        <a href="<?= $buildTpQueryUrl(1, null, null, 'internships') ?>" rel="nofollow"
                             style="padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: <?= ($categoryTab === 'internships') ? '#0f766e' : '#f1f5f9' ?>; color: <?= ($categoryTab === 'internships') ? '#ffffff' : '#475569' ?>;">
                             <i class="fa fa-graduation-cap"></i> Internships & Trainees (<?= count($rawInternships) ?>)
                         </a>
@@ -759,14 +759,17 @@ $buildTpQueryUrl = function ($newPage = null, $newPerPage = null, $newSort = nul
                         $isTp = ($item['type'] === 'tp_slot');
                         $schoolName = $item['school_name'];
 
-                        // School Link Lookup
+                        // School Link Lookup by name (avoid mapping registered school.id to public_school.id)
                         $schoolProfileUrl = null;
-                        if (!empty($item['school_id'])) {
-                            $schoolProfileUrl = '/schools/public/detail?id=' . $item['school_id'];
-                        } elseif (!empty($schoolName)) {
+                        if (!empty($schoolName)) {
                             $foundSchool = R::findOne('public_school', 'name LIKE ? LIMIT 1', ['%' . trim($schoolName) . '%']);
                             if ($foundSchool) {
                                 $schoolProfileUrl = '/schools/public/detail?id=' . $foundSchool->id;
+                            } else {
+                                $foundPrivSchool = R::findOne('private_school', 'name LIKE ? LIMIT 1', ['%' . trim($schoolName) . '%']);
+                                if ($foundPrivSchool) {
+                                    $schoolProfileUrl = '/schools/private/detail?id=' . $foundPrivSchool->id;
+                                }
                             }
                         }
 
@@ -810,7 +813,7 @@ $buildTpQueryUrl = function ($newPage = null, $newPerPage = null, $newSort = nul
                                     <?php if ($isTp): ?>
                                         <?= h($item['title']) ?>
                                     <?php else: ?>
-                                        <a href="/teacher/apply?job_id=<?= $item['id'] ?>"
+                                        <a href="/teacher/apply?job_id=<?= $item['id'] ?>" rel="nofollow"
                                             style="color: #0f172a; text-decoration: none;">
                                             <?= h($item['title']) ?>
                                         </a>
@@ -882,19 +885,19 @@ $buildTpQueryUrl = function ($newPage = null, $newPerPage = null, $newSort = nul
                                                 Apply for TP Slot &rarr;
                                             </button>
                                         <?php else: ?>
-                                            <a href="/login/teacher"
+                                            <a href="/login/teacher" rel="nofollow"
                                                 style="background: #0f766e; color: white !important; padding: 7px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-block;">
                                                 Log In to Apply
                                             </a>
                                         <?php endif; ?>
                                     <?php else: ?>
                                         <?php if ($isTeacher): ?>
-                                            <a href="/teacher/apply?job_id=<?= $item['id'] ?>"
+                                            <a href="/teacher/apply?job_id=<?= $item['id'] ?>" rel="nofollow"
                                                 style="background: #0f766e; color: white !important; padding: 7px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 4px rgba(15,118,110,0.2);">
                                                 Apply via MwalimuLink &rarr;
                                             </a>
                                         <?php else: ?>
-                                            <a href="/login/teacher"
+                                            <a href="/login/teacher" rel="nofollow"
                                                 style="background: #0f766e; color: white !important; padding: 7px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-block;">
                                                 Log In to Apply
                                             </a>

@@ -519,7 +519,7 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
 
     <!-- Active Cart Sticky Trigger -->
     <div>
-      <a href="/elibrary/cart"
+      <a href="/elibrary/cart" rel="nofollow"
         style="display: inline-flex; align-items: center; gap: 8px; background: #0f172a; color: #ffffff !important; padding: 7px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 800; text-decoration: none; border: 1px solid #334155; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
         <i class="fa fa-cart-shopping" style="color: #2dd4bf;"></i>
         <span style="color: #ffffff !important;">Cart</span>
@@ -591,10 +591,10 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
       <div class="elib-filter-card">
         <div class="elib-filter-title">Curriculum Level</div>
         <div class="elib-filter-list">
-          <a href="<?= build_elib_url(['tier' => '']) ?>"
+          <a href="<?= build_elib_url(['tier' => '']) ?>" rel="nofollow"
             class="elib-filter-item <?= empty($filterTier) ? 'active' : '' ?>">All Levels</a>
           <?php foreach ($tiers as $t): ?>
-            <a href="<?= build_elib_url(['tier' => $t]) ?>"
+            <a href="<?= build_elib_url(['tier' => $t]) ?>" rel="nofollow"
               class="elib-filter-item <?= ($filterTier === $t) ? 'active' : '' ?>"><?= h($t) ?></a>
           <?php endforeach; ?>
         </div>
@@ -603,10 +603,10 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
       <div class="elib-filter-card">
         <div class="elib-filter-title">Resource Type</div>
         <div class="elib-filter-list">
-          <a href="<?= build_elib_url(['category' => '']) ?>"
+          <a href="<?= build_elib_url(['category' => '']) ?>" rel="nofollow"
             class="elib-filter-item <?= empty($filterCategory) ? 'active' : '' ?>">All Categories</a>
           <?php foreach ($categories as $cat): ?>
-            <a href="<?= build_elib_url(['category' => $cat]) ?>"
+            <a href="<?= build_elib_url(['category' => $cat]) ?>" rel="nofollow"
               class="elib-filter-item <?= ($filterCategory === $cat) ? 'active' : '' ?>"><?= h($cat) ?></a>
           <?php endforeach; ?>
         </div>
@@ -615,10 +615,10 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
       <div class="elib-filter-card">
         <div class="elib-filter-title">Grade Level</div>
         <div class="elib-filter-list">
-          <a href="<?= build_elib_url(['grade' => '']) ?>"
+          <a href="<?= build_elib_url(['grade' => '']) ?>" rel="nofollow"
             class="elib-filter-item <?= empty($filterGrade) ? 'active' : '' ?>">All Grades</a>
           <?php foreach ($grades as $g): ?>
-            <a href="<?= build_elib_url(['grade' => $g]) ?>"
+            <a href="<?= build_elib_url(['grade' => $g]) ?>" rel="nofollow"
               class="elib-filter-item <?= ($filterGrade === $g) ? 'active' : '' ?>"><?= h($g) ?></a>
           <?php endforeach; ?>
         </div>
@@ -627,11 +627,11 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
       <div class="elib-filter-card">
         <div class="elib-filter-title">Access Type</div>
         <div class="elib-filter-list">
-          <a href="<?= build_elib_url(['price' => '']) ?>"
+          <a href="<?= build_elib_url(['price' => '']) ?>" rel="nofollow"
             class="elib-filter-item <?= empty($filterPrice) ? 'active' : '' ?>">All Resources</a>
-          <a href="<?= build_elib_url(['price' => 'free']) ?>"
+          <a href="<?= build_elib_url(['price' => 'free']) ?>" rel="nofollow"
             class="elib-filter-item <?= ($filterPrice === 'free') ? 'active' : '' ?>">🎉 Free Downloads</a>
-          <a href="<?= build_elib_url(['price' => 'paid']) ?>"
+          <a href="<?= build_elib_url(['price' => 'paid']) ?>" rel="nofollow"
             class="elib-filter-item <?= ($filterPrice === 'paid') ? 'active' : '' ?>">💎 Premium / Verified</a>
         </div>
       </div>

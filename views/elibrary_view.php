@@ -10,7 +10,7 @@ $userEmail = $authUser['email'] ?? '';
 
 $id = (int) ($_GET['id'] ?? 0);
 if ($id <= 0) {
-  header("Location: /elibrary");
+  header("Location: /elibrary", true, 301);
   exit();
 }
 
@@ -389,7 +389,7 @@ $isTestMode = env('INTASEND_TEST_MODE', 'true') === 'true';
                 <i class="fa fa-download"></i> Download Complete File
               </button>
             <?php else: ?>
-              <a href="/elibrary/download?id=<?= $resource->id ?>" class="res-btn-lg res-btn-primary"
+              <a href="/elibrary/download?id=<?= $resource->id ?>" rel="nofollow" class="res-btn-lg res-btn-primary"
                 style="color: #ffffff !important;">
                 <i class="fa fa-download"></i> Download Complete File
               </a>

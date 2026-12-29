@@ -14,11 +14,19 @@ class SeoService
      */
     public static function resolve(string $requestUri, array $queryParams = []): array
     {
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
         $host = $_SERVER['HTTP_HOST'] ?? 'mwalimu.info';
-        $baseUrl = rtrim($scheme . $host, '/');
+        $isLocal = str_contains($host, 'localhost') || str_contains($host, '127.0.0.1');
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
+            || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+        if ($isLocal) {
+            $baseUrl = rtrim(($isHttps ? 'https://' : 'http://') . $host, '/');
+        } else {
+            $cleanHost = preg_replace('/^www\./i', '', $host);
+            $baseUrl = rtrim('https://' . $cleanHost, '/');
+        }
 
-        // Dynamic Robots Directive (Strictly protect private dashboards & forms from wasting crawl budget)
+        // Dynamic Robots Directive (Strictly protect private dashboards, auth, & parameterized filter traps)
         $robots = 'index, follow';
         if (
             str_starts_with($requestUri, 'admin') ||
@@ -27,15 +35,44 @@ class SeoService
             str_starts_with($requestUri, 'messages') ||
             str_starts_with($requestUri, 'login') ||
             str_starts_with($requestUri, 'register') ||
+            str_starts_with($requestUri, 'logout') ||
             str_starts_with($requestUri, 'reset-password') ||
             str_starts_with($requestUri, 'unsubscribe') ||
             str_starts_with($requestUri, 'staff-invitation') ||
             str_starts_with($requestUri, 'payment') ||
             str_starts_with($requestUri, 'directory/pay') ||
             str_starts_with($requestUri, 'schools/pay') ||
+            str_starts_with($requestUri, 'elibrary/download') ||
+            str_starts_with($requestUri, 'elibrary/cart') ||
+            str_starts_with($requestUri, 'elibrary/claim') ||
+            str_starts_with($requestUri, 'blog/admin') ||
             str_starts_with($requestUri, 'api/')
         ) {
             $robots = 'noindex, nofollow';
+        }
+
+        // Prevent combinatorial filter/sort/search URLs from wasting crawl budget or triggering Soft 404s
+        $filterableRoutes = [
+            'elibrary',
+            'resources',
+            'jobs',
+            'schools/public',
+            'schools/private',
+            'schools/international',
+            'tp-hub',
+        ];
+        if ($robots === 'index, follow' && in_array($requestUri, $filterableRoutes, true)) {
+            $noisyParams = [
+                'q', 'search', 'sort', 'per_page', 'category', 'tier',
+                'grade', 'price', 'county', 'level', 'tab', 'subject',
+                'country', 'curriculum', 'source', 'type', 'page'
+            ];
+            foreach ($noisyParams as $paramKey) {
+                if (isset($queryParams[$paramKey]) && trim((string) $queryParams[$paramKey]) !== '') {
+                    $robots = 'noindex, follow';
+                    break;
+                }
+            }
         }
 
         // Default fallback metadata
@@ -104,9 +141,11 @@ class SeoService
 
             case 'jobs/view':
                 $jobId = intval($queryParams['id'] ?? 0);
+                $jobFound = false;
                 if ($jobId > 0 && class_exists('R') && R::testConnection()) {
                     $job = R::load('job', $jobId);
-                    if ($job && $job->id) {
+                    if ($job && $job->id && $job->aggregation_status !== 'archived' && $job->aggregation_status !== 'rejected') {
+                        $jobFound = true;
                         $isExt = ($job->source_type === 'external');
                         $school = !$isExt ? R::load('school', $job->school_id) : null;
                         $instName = $isExt ? ($job->company_name ?: ($job->source_name ?: 'Education Institution')) : ($school->name ?? 'Registered School');
@@ -131,6 +170,11 @@ class SeoService
                         ]);
                     }
                 }
+                if (!$jobFound) {
+                    $title = 'Vacancy Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'schools/public':
@@ -151,9 +195,11 @@ class SeoService
 
             case 'schools/public/detail':
                 $schoolId = intval($queryParams['id'] ?? 0);
+                $pubFound = false;
                 if ($schoolId > 0 && class_exists('R') && R::testConnection()) {
                     $pubSchool = R::load('public_school', $schoolId);
                     if ($pubSchool && $pubSchool->id) {
+                        $pubFound = true;
                         $sName = trim($pubSchool->name);
                         $sCounty = trim($pubSchool->county ?? 'Kenya');
                         $sLevel = trim($pubSchool->level ?? 'School');
@@ -178,6 +224,11 @@ class SeoService
                         ]);
                     }
                 }
+                if (!$pubFound) {
+                    $title = 'School Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'schools/private':
@@ -192,9 +243,11 @@ class SeoService
 
             case 'schools/private/detail':
                 $privId = intval($queryParams['id'] ?? 0);
+                $privFound = false;
                 if ($privId > 0 && class_exists('R') && R::testConnection()) {
                     $privSchool = R::load('private_school', $privId);
                     if ($privSchool && $privSchool->id) {
+                        $privFound = true;
                         $pName = trim($privSchool->name);
                         $pCounty = trim($privSchool->county ?? 'Kenya');
                         $title = "{$pName} ({$pCounty}) - Private Academy Profile | MwalimuLink";
@@ -218,6 +271,11 @@ class SeoService
                         ]);
                     }
                 }
+                if (!$privFound) {
+                    $title = 'Private School Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'schools/international':
@@ -232,9 +290,11 @@ class SeoService
 
             case 'schools/international/detail':
                 $intlId = intval($queryParams['id'] ?? 0);
+                $intlFound = false;
                 if ($intlId > 0 && class_exists('R') && R::testConnection()) {
                     $intlSchool = R::load('international_school', $intlId);
                     if ($intlSchool && $intlSchool->id) {
+                        $intlFound = true;
                         $iName = trim($intlSchool->name);
                         $iCity = trim($intlSchool->city ?? '');
                         $iCountry = trim($intlSchool->country ?? 'Kenya');
@@ -259,6 +319,11 @@ class SeoService
                         ]);
                     }
                 }
+                if (!$intlFound) {
+                    $title = 'International School Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'elibrary':
@@ -275,9 +340,11 @@ class SeoService
             case 'elibrary/view':
             case 'resources/view':
                 $resId = intval($queryParams['id'] ?? 0);
+                $resFound = false;
                 if ($resId > 0 && class_exists('R') && R::testConnection()) {
                     $resource = R::load('resource', $resId);
-                    if ($resource && $resource->id) {
+                    if ($resource && $resource->id && $resource->status === 'approved') {
+                        $resFound = true;
                         $rTitle = trim($resource->title);
                         $rSubject = trim($resource->subject ?? 'General');
                         $rGrade = trim($resource->grade_level ?? 'CBC');
@@ -302,6 +369,11 @@ class SeoService
                         ];
                     }
                 }
+                if (!$resFound) {
+                    $title = 'Resource Unavailable | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'forum':
@@ -316,9 +388,11 @@ class SeoService
 
             case 'forum/thread':
                 $threadId = intval($queryParams['id'] ?? 0);
+                $threadFound = false;
                 if ($threadId > 0 && class_exists('R') && R::testConnection()) {
                     $thread = R::load('forumthread', $threadId);
-                    if ($thread && $thread->id) {
+                    if ($thread && $thread->id && !$thread->is_hidden) {
+                        $threadFound = true;
                         $thTitle = trim($thread->title);
                         $title = "{$thTitle} | MwalimuLink Teachers Forum";
                         $thSnippet = strip_tags($thread->content ?? '');
@@ -361,6 +435,11 @@ class SeoService
                         ]);
                     }
                 }
+                if (!$threadFound) {
+                    $title = 'Discussion Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
+                }
                 break;
 
             case 'publications':
@@ -377,12 +456,14 @@ class SeoService
             case 'publications/view':
             case 'blog/view':
                 $pubId = intval($queryParams['id'] ?? 0);
+                $pubFound = false;
                 if ($pubId > 0 && class_exists('R') && R::testConnection()) {
                     $publication = R::load('publication', $pubId);
                     if (!$publication || !$publication->id) {
                         $publication = R::load('publications', $pubId);
                     }
                     if ($publication && $publication->id) {
+                        $pubFound = true;
                         $pTitle = trim($publication->title);
                         $title = "{$pTitle} | MwalimuLink Educational Research Hub";
                         $pAbs = strip_tags($publication->abstract ?: ($publication->content ?: ''));
@@ -418,6 +499,11 @@ class SeoService
                             ['name' => $pTitle, 'url' => '/publications/view?id=' . $publication->id]
                         ]);
                     }
+                }
+                if (isset($queryParams['id']) && !$pubFound) {
+                    $title = 'Publication Not Found | MwalimuLink';
+                    $robots = 'noindex, nofollow';
+                    $canonicalPath = null;
                 }
                 break;
 
@@ -522,16 +608,36 @@ class SeoService
                     ['name' => 'Teaching Overseas FAQs', 'url' => '/faqs-overseas']
                 ]);
                 break;
+
+            case 'privacy':
+            case 'privacy-policy':
+                $title = 'Privacy Policy | MwalimuLink';
+                $description = 'Read how MwalimuLink collects, protects, and manages educator and school account data in compliance with Kenya Data Protection standards.';
+                $canonicalPath = '/privacy-policy';
+                break;
+
+            case 'terms':
+            case 'terms-and-conditions':
+                $title = 'Terms and Conditions | MwalimuLink';
+                $description = 'Review MwalimuLink terms of service for teachers, schools, job postings, and E-Library curriculum resources.';
+                $canonicalPath = '/terms-and-conditions';
+                break;
+
+            case 'forum/category':
+                $title = 'Teachers Forum Categories | MwalimuLink';
+                $description = 'Browse Kenyan educator discussions by topic in the MwalimuLink Teachers Forum.';
+                $canonicalPath = '/forum';
+                $robots = 'noindex, follow';
                 break;
         }
 
-        $canonicalUrl = $baseUrl . $canonicalPath;
+        $canonicalUrl = ($canonicalPath !== null) ? ($baseUrl . $canonicalPath) : '';
 
         // Build Open Graph & Twitter Cards HTML
         $ogTags = self::generateSocialMeta([
             'title' => $title,
             'description' => $description,
-            'url' => $canonicalUrl,
+            'url' => $canonicalUrl ?: ($baseUrl . '/' . ltrim($requestUri, '/')),
             'type' => $ogType,
             'image' => $ogImage,
             'site_name' => 'MwalimuLink'

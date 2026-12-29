@@ -15,11 +15,19 @@ AddDefaultCharset UTF-8
     # Pass Authorization Header to PHP
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # 1. Enforce HTTPS in Production (skip for localhost)
+    # 1a. Redirect www to non-www (HTTPS) in Production
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+    # 1b. Enforce HTTPS in Production (skip for localhost)
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+    # 1c. Redirect direct /index.php requests to /
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ / [L,R=301]
 
     # 2. Block direct HTTP access to dotfiles (.env, .git, etc.)
     RewriteRule (^|/)\.(env|git|htaccess|htpasswd|user\.ini) - [F,L]
@@ -43,4 +51,8 @@ AddDefaultCharset UTF-8
     Header set X-Content-Type-Options "nosniff"
     Header set X-XSS-Protection "1; mode=block"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # Prevent raw PDFs and document files in /library/ from being indexed directly
+    <FilesMatch "\.(pdf|doc|docx|ppt|pptx|xls|xlsx)$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
 </IfModule>

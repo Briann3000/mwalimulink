@@ -1,16 +1,15 @@
 User-agent: *
 Allow: /
 
+# Private & internal endpoints (auth pages use X-Robots-Tag / meta noindex so Google can cleanly de-index them)
 Disallow: /admin/
-Disallow: /teacher/
-Disallow: /school/
 Disallow: /api/
 Disallow: /messages
-Disallow: /login
-Disallow: /register
 Disallow: /reset-password/
+Disallow: /elibrary/download
+Disallow: /elibrary/cart
+Disallow: /elibrary/claim
 Disallow: /data/
 Disallow: /_archive/
 
 Sitemap: https://mwalimu.info/sitemap_index.xml
-Sitemap: https://mwalimu.info/sitemap.xml

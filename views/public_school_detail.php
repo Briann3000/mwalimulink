@@ -161,7 +161,7 @@ $officialWebsiteUrl = !empty($school->website) ? $school->website : ('https://ww
                         Claim this official profile to manage Teaching Practice (TP) student intakes, set departmental quotas, and publish BOM teacher vacancies directly to verified educators.
                     </p>
                 </div>
-                <a href="/register/school?claim_school=<?= urlencode($school->name) ?>" style="background: #0f766e; color: white !important; font-size: 0.82rem; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="/register/school?claim_school=<?= urlencode($school->name) ?>" rel="nofollow" style="background: #0f766e; color: white !important; font-size: 0.82rem; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
                     Claim School Profile &rarr;
                 </a>
             </div>

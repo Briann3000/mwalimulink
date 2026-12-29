@@ -16,12 +16,14 @@ if (!function_exists('redirectTohttps')) {
         if (str_contains($host, 'localhost') || str_contains($host, '127.0.0.1')) {
             return;
         }
+        $isWww = stripos($host, 'www.') === 0;
+        $targetHost = $isWww ? substr($host, 4) : $host;
         $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
             || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
-        if (!$isHttps) {
-            $redirect = "https://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-            header("Location: $redirect");
+        if (!$isHttps || $isWww) {
+            $redirect = "https://" . $targetHost . ($_SERVER['REQUEST_URI'] ?? '/');
+            header("Location: $redirect", true, 301);
             exit();
         }
     }
@@ -120,6 +122,24 @@ $isSitemapRoute = in_array($requestUri, [
 
 $isApiRoute = str_starts_with($requestUri, 'api/') || (!empty($action) && str_starts_with($action, 'api/')) || $isSitemapRoute;
 
+// 301-redirect duplicate alias routes to their canonical paths (GET requests only)
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($action)) {
+    $aliasRedirects = [
+        'home' => '/',
+        'blog' => '/publications',
+        'blog/view' => '/publications/view',
+        'resources' => '/elibrary',
+        'resources/view' => '/elibrary/view',
+        'privacy' => '/privacy-policy',
+        'terms' => '/terms-and-conditions',
+    ];
+    if (isset($aliasRedirects[$requestUri])) {
+        $qs = !empty($_SERVER['QUERY_STRING']) ? ('?' . $_SERVER['QUERY_STRING']) : '';
+        header('Location: ' . $aliasRedirects[$requestUri] . $qs, true, 301);
+        exit();
+    }
+}
+
 // Dynamic SEO & Social Graph Engine
 require_once __DIR__ . '/services/SeoService.php';
 $seoData = SeoService::resolve($requestUri, $_GET);
@@ -129,6 +149,10 @@ $GLOBALS['canonicalUrl'] = $seoData['canonical_url'];
 $GLOBALS['robotsMeta'] = $seoData['robots'] ?? 'index, follow';
 $GLOBALS['ogTags'] = $seoData['og_tags'];
 $GLOBALS['seoSchemas'] = $seoData['schemas'];
+
+if (!$isApiRoute && str_contains($GLOBALS['robotsMeta'], 'noindex') && !headers_sent()) {
+    header('X-Robots-Tag: ' . $GLOBALS['robotsMeta']);
+}
 
 // Stop impersonation shortcut before rendering any HTML
 if ($requestUri === 'admin/stop-impersonate' || ($action === 'admin/stop-impersonate') || ($action === 'stop' && str_contains($requestUri, 'impersonate'))) {

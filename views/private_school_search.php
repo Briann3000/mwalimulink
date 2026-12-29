@@ -103,7 +103,7 @@ function private_sort_link($colKey, $label, $currentSort)
 
     $params['sort'] = $nextSort;
     $url = '/schools/private?' . http_build_query($params);
-    return '<a href="' . h($url) . '" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center;">' . h($label) . ' ' . $icon . '</a>';
+    return '<a href="' . h($url) . '" rel="nofollow" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center;">' . h($label) . ' ' . $icon . '</a>';
 }
 ?>
 

@@ -30,8 +30,11 @@ class SitemapIndexGenerator
         $startTime = microtime(true);
         $rootDir = $rootDir ? rtrim($rootDir, '/\\') : dirname(__DIR__);
         $baseUrl = rtrim($baseUrl ?: (env('APP_URL') ?: 'https://mwalimu.info'), '/');
-        if (str_starts_with($baseUrl, 'http://localhost')) {
+        if (str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
             $baseUrl = 'https://mwalimu.info';
+        } else {
+            $baseUrl = preg_replace('#^https?://www\.#i', 'https://', $baseUrl);
+            $baseUrl = preg_replace('#^http://#i', 'https://', $baseUrl);
         }
 
         $pdo = R::getDatabaseAdapter()->getDatabase()->getPDO();
@@ -59,7 +62,8 @@ class SitemapIndexGenerator
         try {
             $jobSql = "SELECT id, posted_date FROM job 
                        WHERE ((source_type = 'external' AND aggregation_status = 'published') 
-                              OR source_type = 'direct' OR source_type IS NULL OR source_type = '')
+                              OR ((source_type = 'direct' OR source_type IS NULL OR source_type = '')
+                                  AND (aggregation_status IS NULL OR aggregation_status NOT IN ('archived', 'rejected'))))
                        ORDER BY id DESC LIMIT 2000";
             $stmt = $pdo->query($jobSql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -131,7 +135,7 @@ class SitemapIndexGenerator
         } catch (\Throwable $e) {}
 
         try {
-            $thSql = "SELECT id, created_at FROM forumthread ORDER BY id DESC LIMIT 200";
+            $thSql = "SELECT id, created_at FROM forumthread WHERE (is_hidden IS NULL OR is_hidden = 0) ORDER BY id DESC LIMIT 200";
             $stmt = $pdo->query($thSql);
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $resources[] = [

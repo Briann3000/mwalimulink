@@ -174,17 +174,17 @@ $buildQueryUrl = function($newPage = null, $newPerPage = null, $newSort = null) 
             </div>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <?php if ($isLoggedInTeacher): ?>
-                    <a href="/teacher/applications" style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(15,118,110,0.3);">
+                    <a href="/teacher/applications" rel="nofollow" style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(15,118,110,0.3);">
                         <i class="fa fa-list-check"></i> My Applications (<?= count($appsByJob) ?>)
                     </a>
-                    <a href="/teacher/dashboard" style="background: rgba(255,255,255,0.1); color: white !important; font-size: 0.86rem; font-weight: 600; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.2);">
+                    <a href="/teacher/dashboard" rel="nofollow" style="background: rgba(255,255,255,0.1); color: white !important; font-size: 0.86rem; font-weight: 600; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.2);">
                         <i class="fa fa-user-circle"></i> Educator Portal
                     </a>
                 <?php else: ?>
-                    <a href="/register/teacher" style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(15,118,110,0.35);">
+                    <a href="/register/teacher" rel="nofollow" style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(15,118,110,0.35);">
                         <i class="fa fa-user-plus"></i> Register as Teacher (Free)
                     </a>
-                    <a href="/login/teacher?redirect=<?= urlencode('/jobs') ?>" style="background: rgba(255,255,255,0.1); color: white !important; font-size: 0.86rem; font-weight: 600; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.2);">
+                    <a href="/login/teacher?redirect=<?= urlencode('/jobs') ?>" rel="nofollow" style="background: rgba(255,255,255,0.1); color: white !important; font-size: 0.86rem; font-weight: 600; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,0.2);">
                         <i class="fa fa-sign-in-alt"></i> Teacher Login
                     </a>
                 <?php endif; ?>
@@ -516,10 +516,10 @@ $buildQueryUrl = function($newPage = null, $newPerPage = null, $newSort = null) 
                 </p>
             </div>
             <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-                <a href="/register/teacher" style="background: #0f766e; color: white !important; font-size: 0.88rem; font-weight: 700; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <a href="/register/teacher" rel="nofollow" style="background: #0f766e; color: white !important; font-size: 0.88rem; font-weight: 700; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa fa-user-plus"></i> Register Free Educator Profile
                 </a>
-                <a href="/login/school" style="background: #f1f5f9; color: #334155 !important; font-size: 0.88rem; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #cbd5e1;">
+                <a href="/login/school" rel="nofollow" style="background: #f1f5f9; color: #334155 !important; font-size: 0.88rem; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #cbd5e1;">
                     <i class="fa fa-school"></i> Post a School Vacancy
                 </a>
             </div>

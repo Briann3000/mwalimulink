@@ -2,7 +2,7 @@
 // views/job_view.php - Public Single Vacancy Overview with Google Jobs Schema.org & Direct Conversion Flow
 $jobId = intval($_GET['id'] ?? 0);
 if ($jobId <= 0) {
-    header("Location: /jobs");
+    header("Location: /jobs", true, 301);
     exit();
 }
 
@@ -41,16 +41,15 @@ $school = !$isExternal ? R::load('school', $job->school_id) : null;
 $institutionName = $isExternal ? ($job->company_name ?: ($job->source_name ?: 'Education Partner')) : ($school->name ?? 'Registered School');
 $institutionLocation = $isExternal ? ($job->location_text ?: 'Kenya') : ($school->county ?? 'Kenya');
 
-// Check if matched to public or private school directory
+// Check if matched to public or private school directory by name (never assume registered school.id == public_school.id)
 $schoolProfileUrl = null;
-if (!$isExternal && $school && $school->id) {
-    $schoolProfileUrl = '/schools/public/detail?id=' . $school->id;
-} elseif (!empty($institutionName)) {
-    $foundPub = R::findOne('public_school', 'name LIKE ? LIMIT 1', ['%' . trim($institutionName) . '%']);
+$lookupName = trim($institutionName ?? '');
+if (!empty($lookupName) && !in_array(strtolower($lookupName), ['registered school', 'education partner'], true)) {
+    $foundPub = R::findOne('public_school', 'name LIKE ? LIMIT 1', ['%' . $lookupName . '%']);
     if ($foundPub) {
         $schoolProfileUrl = '/schools/public/detail?id=' . $foundPub->id;
     } else {
-        $foundPriv = R::findOne('private_school', 'name LIKE ? LIMIT 1', ['%' . trim($institutionName) . '%']);
+        $foundPriv = R::findOne('private_school', 'name LIKE ? LIMIT 1', ['%' . $lookupName . '%']);
         if ($foundPriv) {
             $schoolProfileUrl = '/schools/private/detail?id=' . $foundPriv->id;
         }
@@ -346,7 +345,7 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                         <p style="margin: 0; font-size: 0.82rem; color: #047857;">
                             You applied for this vacancy on <?= date('M d, Y', strtotime($existingApplication->application_date)) ?>.
                         </p>
-                        <a href="/teacher/applications" style="display: inline-block; margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: #047857; text-decoration: underline;">
+                        <a href="/teacher/applications" rel="nofollow" style="display: inline-block; margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: #047857; text-decoration: underline;">
                             View in My Applications &rarr;
                         </a>
                     </div>
@@ -371,7 +370,7 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                         <?php endif; ?>
 
                         <?php if ($isLoggedInTeacher): ?>
-                            <a href="/teacher/apply?job_id=<?= $job->id ?>"
+                            <a href="/teacher/apply?job_id=<?= $job->id ?>" rel="nofollow"
                                 style="background: <?= ($isExternal && !empty($job->source_url)) ? '#f0fdfa' : '#0f766e' ?>; color: <?= ($isExternal && !empty($job->source_url)) ? '#0f766e' : 'white' ?> !important; border: 1px solid <?= ($isExternal && !empty($job->source_url)) ? '#0f766e' : 'transparent' ?>; font-size: 0.92rem; font-weight: 800; padding: 12px 18px; border-radius: 8px; text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
                                 <i class="fa fa-paper-plane"></i> Apply via MwalimuLink Profile
                             </a>
@@ -385,11 +384,11 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                                     Apply with your verified TSC registration and MwalimuLink digital CV package.
                                 </p>
                                 <div style="display: flex; flex-direction: column; gap: 8px;">
-                                    <a href="/login/teacher?redirect=<?= urlencode('/teacher/apply?job_id=' . $job->id) ?>"
+                                    <a href="/login/teacher?redirect=<?= urlencode('/teacher/apply?job_id=' . $job->id) ?>" rel="nofollow"
                                         style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 6px; text-decoration: none; text-align: center;">
                                         Educator Sign In to Apply
                                     </a>
-                                    <a href="/register/teacher"
+                                    <a href="/register/teacher" rel="nofollow"
                                         style="background: white; color: #0f766e !important; border: 1px solid #0f766e; font-size: 0.86rem; font-weight: 700; padding: 8px 14px; border-radius: 6px; text-decoration: none; text-align: center;">
                                         Create Free Teacher Profile
                                     </a>

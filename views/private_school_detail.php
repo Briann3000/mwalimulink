@@ -195,7 +195,7 @@ $officialWebsiteUrl = !empty($school->website) ? $school->website : ('https://ww
                         educator applications directly, and post teaching vacancies to vetted TSC-registered teachers.
                     </p>
                 </div>
-                <a href="/register/school?claim_school=<?= urlencode($school->name) ?>"
+                <a href="/register/school?claim_school=<?= urlencode($school->name) ?>" rel="nofollow"
                     style="background: #0f766e; color: white !important; font-size: 0.82rem; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
                     Claim School Profile &rarr;
                 </a>
