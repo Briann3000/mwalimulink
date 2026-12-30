@@ -77,7 +77,7 @@ class SeoService
 
         // Default fallback metadata
         $title = 'MwalimuLink - Teaching Jobs, School Directories & Teacher Resources in Kenya';
-        $description = 'Kenya\'s leading educator network. Discover verified teaching vacancies, browse 30,000+ public and private schools, and access CBC teaching resources.';
+        $description = 'Kenya\'s leading teacher network. Discover verified teaching vacancies, browse 30,000+ public and private schools, and access CBC teaching resources.';
         $canonicalPath = '/' . ltrim($requestUri, '/');
         $ogType = 'website';
         $ogImage = $baseUrl . '/hero-teacher.jpg';
@@ -204,7 +204,7 @@ class SeoService
                         $sCounty = trim($pubSchool->county ?? 'Kenya');
                         $sLevel = trim($pubSchool->level ?? 'School');
                         $title = "{$sName} ({$sCounty} County) - {$sLevel} Profile & Contacts | MwalimuLink";
-                        $description = "{$sName} official school profile in {$sCounty} County. Details on school level, constituency, educator capacity, and contact information.";
+                        $description = "{$sName} official school profile in {$sCounty} County. Details on school level, constituency, teacher capacity, and contact information.";
                         $canonicalPath = '/schools/public/detail?id=' . $pubSchool->id;
                         
                         $schemas[] = [
@@ -251,7 +251,7 @@ class SeoService
                         $pName = trim($privSchool->name);
                         $pCounty = trim($privSchool->county ?? 'Kenya');
                         $title = "{$pName} ({$pCounty}) - Private Academy Profile | MwalimuLink";
-                        $description = "Profile for {$pName} in {$pCounty}. Learn about academic programs, curriculum, educator vacancies, and institutional facilities.";
+                        $description = "Profile for {$pName} in {$pCounty}. Learn about academic programs, curriculum, teacher vacancies, and institutional facilities.";
                         $canonicalPath = '/schools/private/detail?id=' . $privSchool->id;
                         
                         $schemas[] = [
@@ -299,7 +299,7 @@ class SeoService
                         $iCity = trim($intlSchool->city ?? '');
                         $iCountry = trim($intlSchool->country ?? 'Kenya');
                         $title = "{$iName}" . (!empty($iCity) ? " ({$iCity}, {$iCountry})" : " ({$iCountry})") . " - International School Profile | MwalimuLink";
-                        $description = "{$iName} profile in {$iCountry}. Explore international curriculum diplomas (IB, Cambridge, British, American) and educator opportunities.";
+                        $description = "{$iName} profile in {$iCountry}. Explore international curriculum diplomas (IB, Cambridge, British, American) and teacher opportunities.";
                         $canonicalPath = '/schools/international/detail?id=' . $intlSchool->id;
                         
                         $schemas[] = [
@@ -377,8 +377,8 @@ class SeoService
                 break;
 
             case 'forum':
-                $title = 'Teachers Forum Kenya - Educator Community Discussions & Professional Advice | MwalimuLink';
-                $description = 'Join Kenyan educators in open professional discussions. Discuss TSC guidelines, CBC implementation, classroom management, and teaching careers.';
+                $title = 'Teachers Forum Kenya - Teacher Community Discussions & Professional Advice | MwalimuLink';
+                $description = 'Join Kenyan teachers in open professional discussions. Discuss TSC guidelines, CBC implementation, classroom management, and teaching careers.';
                 $canonicalPath = '/forum';
                 $schemas[] = self::buildBreadcrumbs($baseUrl, [
                     ['name' => 'Home', 'url' => '/'],
@@ -400,7 +400,7 @@ class SeoService
                         if (strlen($thSnippet) > 155) {
                             $thSnippet = substr($thSnippet, 0, 152) . '...';
                         }
-                        $description = !empty($thSnippet) ? $thSnippet : "Read and contribute to educator discussion on {$thTitle}.";
+                        $description = !empty($thSnippet) ? $thSnippet : "Read and contribute to teacher discussion on {$thTitle}.";
                         $canonicalPath = '/forum/thread?id=' . $thread->id;
                         $ogType = 'article';
 
@@ -411,7 +411,7 @@ class SeoService
                             'articleBody' => $thSnippet,
                             'author' => [
                                 '@type' => 'Person',
-                                'name' => 'Kenyan Educator'
+                                'name' => 'Kenyan Teacher'
                             ],
                             'datePublished' => !empty($thread->created_at) ? date('c', strtotime($thread->created_at)) : date('c'),
                             'interactionStatistic' => [
@@ -445,7 +445,7 @@ class SeoService
             case 'publications':
             case 'blog':
                 $title = 'Educational Research & Publications Hub | MwalimuLink';
-                $description = 'Peer-reviewed educational research, CBC transition studies, policy papers, and thought leadership from Kenyan and African educators.';
+                $description = 'Peer-reviewed educational research, CBC transition studies, policy papers, and thought leadership from Kenyan and African teachers.';
                 $canonicalPath = '/publications';
                 $schemas[] = self::buildBreadcrumbs($baseUrl, [
                     ['name' => 'Home', 'url' => '/'],
@@ -482,7 +482,7 @@ class SeoService
                             'description' => $description,
                             'author' => [
                                 '@type' => 'Person',
-                                'name' => trim($publication->author ?? 'Educator Author')
+                                'name' => trim($publication->author ?? 'Teacher Author')
                             ],
                             'datePublished' => !empty($publication->created_at) ? date('c', strtotime($publication->created_at)) : date('c'),
                             'publisher' => [
@@ -519,18 +519,18 @@ class SeoService
 
             case 'about':
                 $title = 'About MwalimuLink - Connecting Kenyan Teachers & Schools';
-                $description = 'Learn about MwalimuLink\'s mission to empower educators and institutions with verified recruitment, comprehensive directories, and digital curriculum tools.';
+                $description = 'Learn about MwalimuLink\'s mission to empower teachers and institutions with verified recruitment, comprehensive directories, and digital curriculum tools.';
                 $canonicalPath = '/about';
                 break;
 
             case 'contacts':
-                $title = 'Contact MwalimuLink Support & Educator Helpdesk';
+                $title = 'Contact MwalimuLink Support & Teacher Helpdesk';
                 $description = 'Get in touch with MwalimuLink for assistance with teacher verification, school job postings, or platform inquiries.';
                 $canonicalPath = '/contacts';
                 break;
 
             case 'faqs':
-                $title = 'Frequently Asked Questions for Educators & Schools | MwalimuLink';
+                $title = 'Frequently Asked Questions for Teachers & Schools | MwalimuLink';
                 $description = 'Answers to common questions about teacher profiles, verified registration, school directories, and 1-click vacancy applications.';
                 $canonicalPath = '/faqs';
                 $schemas[] = [
@@ -542,7 +542,7 @@ class SeoService
                             'name' => 'Is registration free for teachers on MwalimuLink?',
                             'acceptedAnswer' => [
                                 '@type' => 'Answer',
-                                'text' => 'Yes. Registration is 100% free for all teachers and educators. Once registered, you can build your digital resume, showcase your TSC registration, list your subject specializations, and explore job vacancies across Kenya.'
+                                'text' => 'Yes. Registration is 100% free for all teachers and teachers. Once registered, you can build your digital resume, showcase your TSC registration, list your subject specializations, and explore job vacancies across Kenya.'
                             ]
                         ],
                         [
@@ -550,7 +550,7 @@ class SeoService
                             'name' => 'Can I update my profile after registration?',
                             'acceptedAnswer' => [
                                 '@type' => 'Answer',
-                                'text' => 'Yes. Log in to your educator account and navigate to Edit Profile. You can update your academic qualifications, teaching subjects, years of experience, preferred counties, and upload new certifications at any time.'
+                                'text' => 'Yes. Log in to your teacher account and navigate to Edit Profile. You can update your academic qualifications, teaching subjects, years of experience, preferred counties, and upload new certifications at any time.'
                             ]
                         ],
                         [
@@ -590,7 +590,7 @@ class SeoService
                             'name' => 'Can Kenyan TSC-registered teachers teach overseas?',
                             'acceptedAnswer' => [
                                 '@type' => 'Answer',
-                                'text' => 'Yes. Many countries in the UK, Middle East (UAE, Qatar, Oman), Asia, and North America hire Kenyan educators, especially in STEM subjects, English, and CBC-compatible curricula.'
+                                'text' => 'Yes. Many countries in the UK, Middle East (UAE, Qatar, Oman), Asia, and North America hire Kenyan teachers, especially in STEM subjects, English, and CBC-compatible curricula.'
                             ]
                         ],
                         [
@@ -612,7 +612,7 @@ class SeoService
             case 'privacy':
             case 'privacy-policy':
                 $title = 'Privacy Policy | MwalimuLink';
-                $description = 'Read how MwalimuLink collects, protects, and manages educator and school account data in compliance with Kenya Data Protection standards.';
+                $description = 'Read how MwalimuLink collects, protects, and manages teacher and school account data in compliance with Kenya Data Protection standards.';
                 $canonicalPath = '/privacy-policy';
                 break;
 
@@ -625,7 +625,7 @@ class SeoService
 
             case 'forum/category':
                 $title = 'Teachers Forum Categories | MwalimuLink';
-                $description = 'Browse Kenyan educator discussions by topic in the MwalimuLink Teachers Forum.';
+                $description = 'Browse Kenyan teacher discussions by topic in the MwalimuLink Teachers Forum.';
                 $canonicalPath = '/forum';
                 $robots = 'noindex, follow';
                 break;

@@ -1,5 +1,5 @@
 <?php
-// services/JobAlertService.php - Multi-channel Automated Educator Job Alert Engine
+// services/JobAlertService.php - Multi-channel Automated Teacher Job Alert Engine
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../rb.php';
 require_once __DIR__ . '/JobIngestionService.php';
@@ -143,7 +143,7 @@ class JobAlertService
      */
     public static function sendJobAlertEmail($teacher, $job, string $companyName, string $matchReason): bool
     {
-        $teacherName = $teacher->name ?: 'Educator';
+        $teacherName = $teacher->name ?: 'Teacher';
         $jobTitle = $job->title;
         $appUrl = env('APP_URL', 'https://mwalimu.info') . '/teacher/apply?job_id=' . $job->id;
         $location = !empty($job->location_text) ? $job->location_text : 'Kenya';
@@ -157,7 +157,7 @@ class JobAlertService
         <div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.02);\">
             <div style=\"background: #0f766e; padding: 24px 30px; text-align: center;\">
                 <h1 style=\"color: #ffffff; margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em;\">MwalimuLink</h1>
-                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Verified Educator Placement & Vacancy Alerts</p>
+                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Verified Teacher Placement & Vacancy Alerts</p>
             </div>
             
             <div style=\"padding: 30px;\">

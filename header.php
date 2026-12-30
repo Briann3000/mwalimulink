@@ -15,7 +15,7 @@ if (function_exists('init_session')) {
   <meta name="description"
     content="<?= !empty($GLOBALS['metaDescription']) ? htmlspecialchars($GLOBALS['metaDescription']) : 'MwalimuLink connects teachers and schools across Kenya, offering verified job vacancies, school directories, and CBC educational resources.' ?>">
   <meta name="keywords"
-    content="teachers, schools, Kenya, teaching jobs, CBC curriculum, teacher resources, school vacancies, educators, TSC registration, education Kenya">
+    content="teachers, schools, Kenya, teaching jobs, CBC curriculum, teacher resources, school vacancies, teachers, TSC registration, education Kenya">
   <meta name="author" content="MwalimuLink">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="robots" content="<?= htmlspecialchars($GLOBALS['robotsMeta'] ?? 'index, follow') ?>">
@@ -24,6 +24,16 @@ if (function_exists('init_session')) {
   <?php endif; ?>
   <?php if ($gVerify = env('GOOGLE_SITE_VERIFICATION')): ?>
   <meta name="google-site-verification" content="<?= htmlspecialchars($gVerify) ?>">
+  <?php endif; ?>
+  <?php
+    $adsenseClientId = trim((string) env('ADSENSE_CLIENT_ID', ''));
+    $reqHost = $_SERVER['HTTP_HOST'] ?? '';
+    $isLocalHost = str_contains($reqHost, 'localhost') || str_contains($reqHost, '127.0.0.1');
+    $isIndexablePublicPage = (($GLOBALS['robotsMeta'] ?? 'index, follow') === 'index, follow') && (http_response_code() === 200 || http_response_code() === false);
+    if (!empty($adsenseClientId) && !$isLocalHost && $isIndexablePublicPage):
+  ?>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?= htmlspecialchars($adsenseClientId) ?>"
+    crossorigin="anonymous"></script>
   <?php endif; ?>
   <?php if (!empty($GLOBALS['ogTags'])): ?>
   <?= $GLOBALS['ogTags'] ?>
@@ -1400,7 +1410,7 @@ if (function_exists('init_session')) {
             <div class="top-dropdown-menu">
               <a href="/about"><i class="fa fa-info-circle"></i> About MwalimuLink</a>
               <a href="/contacts"><i class="fa fa-envelope"></i> Contact Support</a>
-              <a href="/faqs"><i class="fa fa-question-circle"></i> Educator FAQs</a>
+              <a href="/faqs"><i class="fa fa-question-circle"></i> Teacher FAQs</a>
               <a href="/faqs-overseas"><i class="fa fa-plane"></i> Teaching Overseas FAQ</a>
               <a href="/privacy"><i class="fa fa-shield-alt"></i> Privacy Policy</a>
               <a href="/terms"><i class="fa fa-file-contract"></i> Terms of Service</a>
@@ -1472,7 +1482,7 @@ if (function_exists('init_session')) {
             <a href="#"><i class="fa fa-circle-question"></i> Support & Policies <i class="fa fa-chevron-down"
                 style="font-size: 10px;"></i></a>
             <div class="top-dropdown-menu">
-              <a href="/faqs"><i class="fa fa-question-circle"></i> Educator FAQs</a>
+              <a href="/faqs"><i class="fa fa-question-circle"></i> Teacher FAQs</a>
               <a href="/faqs-overseas"><i class="fa fa-plane"></i> Teaching Overseas FAQ</a>
               <div style="border-top: 1px solid #334155; margin: 4px 0;"></div>
               <a href="/privacy"><i class="fa fa-shield-alt"></i> Privacy Policy</a>
@@ -1534,7 +1544,7 @@ if (function_exists('init_session')) {
       </div>
 
       <div class="public-drawer-section">
-        <div class="public-drawer-title">Educators Hub</div>
+        <div class="public-drawer-title">Teachers Hub</div>
         <a href="/jobs" class="public-drawer-link" onclick="closePublicMobileNav()"><i
             class="fa fa-briefcase"></i> Browse Teaching Jobs</a>
         <a href="/register/teacher" class="public-drawer-link" onclick="closePublicMobileNav()"><i
@@ -1558,7 +1568,7 @@ if (function_exists('init_session')) {
       <div class="public-drawer-section">
         <div class="public-drawer-title">Support & Policies</div>
         <a href="/faqs" class="public-drawer-link" onclick="closePublicMobileNav()"><i class="fa fa-question-circle"></i>
-          Educator FAQs</a>
+          Teacher FAQs</a>
         <a href="/faqs-overseas" class="public-drawer-link" onclick="closePublicMobileNav()"><i class="fa fa-plane"></i>
           Teaching Overseas FAQ</a>
         <a href="/privacy" class="public-drawer-link" onclick="closePublicMobileNav()"><i class="fa fa-shield-alt"></i>

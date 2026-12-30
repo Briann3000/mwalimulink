@@ -190,7 +190,7 @@ class TscVerificationService
     }
 
     /**
-     * Normalize names for accurate Kenyan educator matching.
+     * Normalize names for accurate Kenyan teacher matching.
      */
     private static function normalizeName($name)
     {

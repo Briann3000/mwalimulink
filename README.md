@@ -1,6 +1,6 @@
 # MwalimuLink
 
-MwalimuLink is an all-in-one educational platform, institutional recruitment network, and Competency-Based Curriculum (CBC) teaching resources hub built for Kenyan educators, schools, and academic stakeholders nationwide.
+MwalimuLink is an all-in-one educational platform, institutional recruitment network, and Competency-Based Curriculum (CBC) teaching resources hub built for Kenyan teachers, schools, and academic stakeholders nationwide.
 
 ---
 
@@ -13,7 +13,7 @@ MwalimuLink is an all-in-one educational platform, institutional recruitment net
 - **Batch Cart & 1-Click Purchase**: Support for multi-resource shopping cart (`/elibrary/cart`) and instant 1-click M-Pesa direct purchase.
 - **Automated Email Delivery**: Purchased and unlocked documents are automatically emailed to the buyer's specified email address in addition to in-browser downloads.
 - **Creator Incentive System**: Teachers and schools receive **3 Free Download Unlocks** automatically upon admin approval of each contributed document.
-- **Privacy & Contributor Protection**: Individual teacher names are protected on public cards with a verified *"Verified Educator"* badge.
+- **Privacy & Contributor Protection**: Individual teacher names are protected on public cards with a verified *"Verified Teacher"* badge.
 - **Copyright Safe Harbor**: Built-in takedown claim submission workflow compliant with Section 35B of the Kenya Copyright Act.
 
 ### 2. Teacher Career Portal & Professional Tools
@@ -37,7 +37,7 @@ MwalimuLink is an all-in-one educational platform, institutional recruitment net
 - Peer-reviewed research papers, CBC pedagogical insights, and education leadership publications with PDF stream viewing.
 
 ### 6. Discussion Forums & Direct Messaging
-- **Educators Forum**: Subject-specific boards, curriculum transition discussions, and career guidance.
+- **Teachers Forum**: Subject-specific boards, curriculum transition discussions, and career guidance.
 - **Direct Messaging**: Secure communication channels between verified schools and candidate teachers.
 
 ### 7. Administration & Moderation Control Panel

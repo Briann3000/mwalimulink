@@ -20,7 +20,7 @@ class JobWebKenyaScraper extends BaseScraper
         'teacher', 'teaching', 'tutor', 'tutoring', 'lecturer', 'instructor',
         'headteacher', 'head teacher', 'principal', 'dean', 'curriculum',
         'school', 'academy', 'kindergarten', 'ecde', 'ecd', 'cbc',
-        'faculty', 'trainer', 'educator', 'education'
+        'faculty', 'trainer', 'teacher', 'education'
     ];
 
     public function fetchJobs(): array
