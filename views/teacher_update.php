@@ -31,19 +31,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if (isset($_POST['mobile'])) {
                 $rawMobile = trim($_POST['mobile']);
-                $teacher->mobile = function_exists('normalize_kenyan_phone') ? normalize_kenyan_phone($rawMobile) : $rawMobile;
-            }
-            $newEmail = trim($_POST['email'] ?? $teacher->email);
-            if (!empty($newEmail) && $newEmail !== $teacher->email) {
-                if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
-                    $error = "Please provide a valid email address.";
+                $normalizedMobile = function_exists('normalize_kenyan_phone') ? normalize_kenyan_phone($rawMobile) : $rawMobile;
+                if (!$normalizedMobile) {
+                    $error = "Please enter a valid Kenyan phone number (e.g. 0712345678).";
                 } else {
-                    $dupTeacher = R::findOne('teacher', 'email = ? AND id != ?', [$newEmail, $teacher->id]);
-                    $dupSchool = R::findOne('school', 'email = ?', [$newEmail]);
-                    if ($dupTeacher || $dupSchool) {
-                        $error = "This email is already associated with another account.";
+                    $dupPhone = function_exists('find_teacher_by_phone') ? find_teacher_by_phone($normalizedMobile, $teacher->id) : null;
+                    if ($dupPhone) {
+                        $error = "This mobile number is already associated with another teacher account.";
                     } else {
-                        $teacher->email = $newEmail;
+                        $teacher->mobile = $normalizedMobile;
+                    }
+                }
+            }
+            if (empty($error) && array_key_exists('email', $_POST)) {
+                $newEmail = strtolower(trim($_POST['email'] ?? ''));
+                if ($newEmail === '') {
+                    $teacher->email = null;
+                } elseif ($newEmail !== strtolower((string) ($teacher->email ?? ''))) {
+                    if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
+                        $error = "Please provide a valid email address.";
+                    } else {
+                        $dupTeacher = R::findOne('teacher', 'email = ? AND id != ?', [$newEmail, $teacher->id]);
+                        $dupSchool = R::findOne('school', 'email = ?', [$newEmail]);
+                        if ($dupTeacher || $dupSchool) {
+                            $error = "This email is already associated with another account.";
+                        } else {
+                            $teacher->email = $newEmail;
+                        }
                     }
                 }
             }
@@ -165,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } else {
                         $teacher->verification_status = 'pending';
                         $teacher->verification_ref = 'REQ-' . strtoupper(substr(md5(uniqid()), 0, 8));
-                        $msg = "Your renewal credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Educator ✓' badge will automatically appear on your public profile.";
+                        $msg = "Your renewal credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Teacher ✓' badge will automatically appear on your public profile.";
                     }
                 } elseif (!empty($_POST['request_screening'])) {
                     if (empty($teacher->good_conduct_doc) && empty($teacher->good_conduct_cert_no)) {
@@ -173,12 +187,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } else {
                         $teacher->verification_status = 'pending';
                         $teacher->verification_ref = $teacher->verification_ref ?? ('REQ-' . strtoupper(substr(md5(uniqid()), 0, 8)));
-                        $msg = "Your credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Educator ✓' badge will automatically appear on your public profile.";
+                        $msg = "Your credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Teacher ✓' badge will automatically appear on your public profile.";
                     }
                 } elseif (!empty($teacher->good_conduct_doc) && (empty($teacher->verification_status) || $teacher->verification_status === 'none')) {
                     $teacher->verification_status = 'pending';
                     $teacher->verification_ref = $teacher->verification_ref ?? ('REQ-' . strtoupper(substr(md5(uniqid()), 0, 8)));
-                    $msg = "Your credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Educator ✓' badge will automatically appear on your public profile.";
+                    $msg = "Your credentials have been submitted. Processing typically takes 24–48 business hours. Once verified, the 'Verified Teacher ✓' badge will automatically appear on your public profile.";
                 }
             }
         }
@@ -186,10 +200,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($error)) {
             R::store($teacher);
 
-            // Alert admin if educator submitted clearance credentials requiring review
+            // Alert admin if teacher submitted clearance credentials requiring review
             if (in_array($section, ['all', 'compliance']) && $teacher->verification_status === 'pending') {
                 if (function_exists('send_admin_verification_alert')) {
-                    send_admin_verification_alert($teacher, "Educator submitted background clearance credentials for review (Ref: " . ($teacher->verification_ref ?: 'N/A') . ", Serial: " . ($teacher->good_conduct_cert_no ?: 'Document Upload') . ")");
+                    send_admin_verification_alert($teacher, "Teacher submitted background clearance credentials for review (Ref: " . ($teacher->verification_ref ?: 'N/A') . ", Serial: " . ($teacher->good_conduct_cert_no ?: 'Document Upload') . ")");
                 }
             }
 
@@ -220,7 +234,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <h2 style="margin: 0; font-size: 1.4rem; color: #0f172a;">Educator Profile & Document Hub</h2>
+                    <h2 style="margin: 0; font-size: 1.4rem; color: #0f172a;">Teacher Profile & Document Hub</h2>
                     <p style="margin: 4px 0 0; font-size: 0.85rem; color: #64748b;">
                         Update your professional details, credentials, and safeguarding clearance independently.
                     </p>
@@ -331,8 +345,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div>
                                 <label
                                     style="font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 4px; display: block;">Email
-                                    Address</label>
-                                <input type="email" name="email" value="<?= h($teacher->email) ?>" required
+                                    Address <span style="font-weight: 400; color: #64748b;">(Optional)</span></label>
+                                <input type="email" name="email" value="<?= h($teacher->email ?? '') ?>"
+                                    placeholder="Optional — e.g. teacher@gmail.com"
                                     style="width: 100%; box-sizing: border-box; margin: 0;">
                             </div>
 
@@ -569,7 +584,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.75rem;">
                             <div>
                                 <h3 style="margin: 0; font-size: 1.2rem; color: #0f766e;">Professional Summary &
-                                    Educator Bio</h3>
+                                    Teacher Bio</h3>
                                 <p style="margin: 4px 0 0; font-size: 0.85rem; color: #64748b;">Pitch yourself to school
                                     principals, headteachers, and recruitment panels.</p>
                             </div>
@@ -613,13 +628,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <h3 style="margin: 0; font-size: 1.2rem; color: #0f766e;">Safeguarding & Police
                                     Clearance (Good Conduct)</h3>
                                 <p style="margin: 4px 0 0; font-size: 0.85rem; color: #64748b;">Upload your official DCI
-                                    clearance certificate to gain verified educator status.</p>
+                                    clearance certificate to gain verified teacher status.</p>
                             </div>
                             <div style="display: flex; gap: 8px; align-items: center;">
                                 <?php if (($teacher->verification_status ?? '') === 'verified'): ?>
                                     <span
                                         style="background: #dcfce7; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid #86efac; display: inline-flex; align-items: center; gap: 4px;">
-                                        <i class="fa fa-check-circle"></i> Verified Educator ✓
+                                        <i class="fa fa-check-circle"></i> Verified Teacher ✓
                                     </span>
                                 <?php elseif (in_array($teacher->verification_status ?? '', ['failed', 'rejected', 'flagged'])): ?>
                                     <span
@@ -730,7 +745,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         </div>
                                         <div>
                                             <h4 style="margin: 0; color: #166534; font-size: 1rem; font-weight: 700;">
-                                                Verified Educator Status: Active ✓</h4>
+                                                Verified Teacher Status: Active ✓</h4>
                                             <span style="font-size: 0.8rem; color: #15803d;">Your background credentials and
                                                 certificate of good conduct have been authenticated.</span>
                                         </div>
@@ -770,7 +785,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             </div>
                                             <p style="margin: 0; font-size: 0.84rem; color: #1e3a8a; line-height: 1.5;">
                                                 Your credentials have been submitted. Processing typically takes 24–48
-                                                business hours. Once verified, the 'Verified Educator ✓' badge will
+                                                business hours. Once verified, the 'Verified Teacher ✓' badge will
                                                 automatically appear on your public profile.
                                             </p>
                                         </div>
@@ -831,9 +846,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                                     <div>
                                         <strong style="font-size: 0.95rem; color: #0f172a; display: block;">Official
-                                            Background Screening & Educator Verification</strong>
+                                            Background Screening & Teacher Verification</strong>
                                         <span style="font-size: 0.82rem; color: #64748b;">Submit your Good Conduct
-                                            Certificate to earn verified educator standing and priority candidate
+                                            Certificate to earn verified teacher standing and priority candidate
                                             ranking.</span>
                                     </div>
                                     <label
@@ -971,7 +986,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         Strictly Private (Hidden from Directory & Peers)
                                     </option>
                                     <option value="public" <?= (($teacher->profile_visibility ?? '') === 'public') ? 'selected' : '' ?>>
-                                        Public (Open to All Educators & Schools)
+                                        Public (Open to All Teachers & Schools)
                                     </option>
                                 </select>
                                 <span style="font-size: 0.75rem; color: #64748b; margin-top: 4px; display: block;">
@@ -1001,7 +1016,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <?= (!isset($teacher->allow_direct_messages) || $teacher->allow_direct_messages) ? 'checked' : '' ?> style="margin-top: 2px;">
                                 <div>
                                     <strong style="font-size: 0.88rem; color: #0f172a; display: block;">Allow Direct
-                                        Messages from Other Educators</strong>
+                                        Messages from Other Teachers</strong>
                                     <span style="font-size: 0.8rem; color: #64748b; line-height: 1.4; display: block;">
                                         Enables fellow teachers and verified schools to message you securely via MwalimuLink internal inbox.
                                     </span>

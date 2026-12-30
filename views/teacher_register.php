@@ -20,19 +20,26 @@ if (!empty($redirect) && (!str_starts_with($redirect, '/') || str_starts_with($r
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validate_csrf();
 
-    // Check if email already exists
     $email = strtolower(trim($_POST['email'] ?? ''));
-    $existing_teacher = R::findOne('teacher', 'email = ?', [$email]);
-    if ($existing_teacher) {
+    $normalizedPhone = normalize_kenyan_phone($_POST['mobile'] ?? '');
+    $normalizedPhoneConfirm = normalize_kenyan_phone($_POST['mobile_confirm'] ?? '');
+    $existing_by_email = ($email !== '') ? R::findOne('teacher', 'email = ?', [$email]) : null;
+    $existing_by_phone = $normalizedPhone ? find_teacher_by_phone($normalizedPhone) : null;
+
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = "Please enter a valid email address or leave the email field blank.";
+        $showForm = true;
+    } elseif ($existing_by_email) {
         $message = '⚠️ This email is already registered. <a href="/reset-password/teacher?email=' . urlencode($email) . '">Reset password?</a>';
+        $showForm = false;
+    } elseif ($existing_by_phone) {
+        $message = '⚠️ This mobile number is already registered. <a href="/login/teacher">Sign in here</a> or <a href="/reset-password/teacher?tab=whatsapp&phone=' . urlencode($normalizedPhone) . '">reset password via WhatsApp</a>.';
         $showForm = false;
     } else {
         if (!isset($_POST['terms']) || $_POST['terms'] != '1') {
             $message = "You must accept the Terms and Conditions and Privacy Policy.";
             $showForm = true;
         } else {
-            // Validate & normalize phone number
-            $normalizedPhone = normalize_kenyan_phone($_POST['mobile'] ?? '');
             $pass = $_POST['password'] ?? '';
             $passConfirm = $_POST['password_confirm'] ?? '';
 
@@ -43,7 +50,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = "Passwords do not match. Please re-enter your password.";
                 $showForm = true;
             } elseif (!$normalizedPhone) {
-                $message = "Please enter a valid Kenyan phone number (e.g. 0712345678 or 0112345678).";
+                $message = "Please enter a valid Kenyan mobile number starting with 07, 01, or 254 (e.g. 0712345678).";
+                $showForm = true;
+            } elseif ($normalizedPhone !== $normalizedPhoneConfirm) {
+                $message = "Mobile numbers do not match. Please re-enter your mobile number.";
                 $showForm = true;
             } else {
                 // Validate TSC Number if provided
@@ -58,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $teacher->gender = $_POST['gender'] ?? '';
                     $teacher->year_of_birth = intval($_POST['year_of_birth'] ?? 0);
                     $teacher->mobile = $normalizedPhone;
-                    $teacher->email = $email;
+                    $teacher->email = ($email !== '') ? $email : null;
                     $teacher->password = password_hash($pass, PASSWORD_DEFAULT);
                     $teacher->tsc_number = $tscCheck['formatted']; // Saved formatted digits or null
                     $teacher->years_of_experience = intval($_POST['years_of_experience'] ?? 0);
@@ -90,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $staff = R::dispense('schoolstaff');
                                 $staff->school_id = $invitingSchool->id;
                                 $staff->teacher_id = $teacher->id;
-                                $staff->teacher_name = $teacher->name ?: 'Educator';
+                                $staff->teacher_name = $teacher->name ?: 'Teacher';
                                 $staff->tsc_number = $teacher->tsc_number ?? '';
                                 $staff->subjects = $teacher->teaching_subjects ?? '';
                                 $staff->employment_type = $invite->employment_type ?: 'Permanent';
@@ -206,54 +216,90 @@ $prefilledEmail = trim($_GET['email'] ?? ($_POST['email'] ?? ''));
                 </div>
 
                 <div class="grid">
-
-                    <label for="mobile">Mobile Number (M-Pesa) <span style="color: red;">*</span>
-                        <input type="tel" id="mobile" name="mobile" required>
+                    <label for="mobile">Mobile Number (M-Pesa / WhatsApp) <span style="color: red;">*</span>
+                        <input type="tel" id="mobile" name="mobile" placeholder="e.g. 0712345678" required
+                            oninput="onMobileConfirmInput()">
+                        <small id="err_mobile" class="field-error" style="color: #dc3545; display: none;">Please enter a
+                            valid Kenyan mobile number (e.g. 0712345678 or 0112345678).</small>
                     </label>
 
-                    <label for="email">Email Address <span style="color: red;">*</span>
-                        <input type="email" id="email" name="email" value="<?= h($prefilledEmail) ?>" required>
+                    <label for="mobile_confirm">Confirm Mobile Number <span style="color: red;">*</span>
+                        <input type="tel" id="mobile_confirm" name="mobile_confirm" placeholder="Re-enter mobile number"
+                            required oninput="onMobileConfirmInput()">
+                        <div id="mobileMatchFeedback" style="margin-top: 4px; font-size: 0.76rem; display: none;">
+                            <span id="mobileMatchIcon"><i class="fa fa-check-circle" style="color: #10b981;"></i></span>
+                            <span id="mobileMatchText" style="color: #10b981; font-weight: 600;">Mobile numbers match</span>
+                        </div>
+                        <small id="err_mobile_confirm" class="field-error" style="color: #dc3545; display: none;">Mobile
+                            numbers do not match.</small>
                     </label>
                 </div>
+
+                <label for="email">Email Address <small style="color: #666;">(Optional)</small>
+                    <input type="email" id="email" name="email" value="<?= h($prefilledEmail) ?>"
+                        placeholder="Optional — e.g. teacher@gmail.com">
+                    <small id="err_email" class="field-error" style="color: #dc3545; display: none;">Please enter a valid
+                        email address or leave blank.</small>
+                </label>
 
                 <div class="grid">
                     <label for="password">Create Password <span style="color: red;">*</span>
                         <div style="position: relative; display: flex; align-items: center;">
-                            <input type="password" id="password" placeholder="At least 8 characters" name="password" minlength="8" required style="width: 100%; box-sizing: border-box; padding-right: 42px; margin: 0 !important; margin-bottom: 0 !important;" oninput="onPasswordInput(this.value)">
-                            <span role="button" tabindex="0" onclick="togglePasswordVisibility('password', 'eye_pass')" class="password-eye-toggle" title="Show/Hide Password">
+                            <input type="password" id="password" placeholder="At least 8 characters" name="password"
+                                minlength="8" required
+                                style="width: 100%; box-sizing: border-box; padding-right: 42px; margin: 0 !important; margin-bottom: 0 !important;"
+                                oninput="onPasswordInput(this.value)">
+                            <span role="button" tabindex="0" onclick="togglePasswordVisibility('password', 'eye_pass')"
+                                class="password-eye-toggle" title="Show/Hide Password">
                                 <i class="fa fa-eye" id="eye_pass"></i>
                             </span>
                         </div>
                         <!-- Password Strength Bar & Hints -->
                         <div id="passStrengthContainer" style="margin-top: 6px; display: none;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.76rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.76rem;">
                                 <span style="color: #64748b;">Strength:</span>
                                 <span id="passStrengthLabel" style="font-weight: 700; color: #dc3545;">Too Weak</span>
                             </div>
-                            <div style="height: 5px; background: #e2e8f0; border-radius: 3px; overflow: hidden; margin-bottom: 8px;">
-                                <div id="passStrengthBar" style="height: 100%; width: 0%; background: #dc3545; transition: all 0.3s ease;"></div>
+                            <div
+                                style="height: 5px; background: #e2e8f0; border-radius: 3px; overflow: hidden; margin-bottom: 8px;">
+                                <div id="passStrengthBar"
+                                    style="height: 100%; width: 0%; background: #dc3545; transition: all 0.3s ease;"></div>
                             </div>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.74rem; color: #64748b;">
-                                <div id="rule_len"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> 8+ Characters</div>
-                                <div id="rule_upper"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Uppercase Letter</div>
-                                <div id="rule_lower"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Lowercase Letter</div>
-                                <div id="rule_num"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Number / Symbol</div>
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.74rem; color: #64748b;">
+                                <div id="rule_len"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> 8+ Characters
+                                </div>
+                                <div id="rule_upper"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Uppercase
+                                    Letter</div>
+                                <div id="rule_lower"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Lowercase
+                                    Letter</div>
+                                <div id="rule_num"><i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> Number /
+                                    Symbol</div>
                             </div>
                         </div>
-                        <small id="err_password" class="field-error" style="color: #dc3545; display: none;">Password must be at least 8 characters.</small>
+                        <small id="err_password" class="field-error" style="color: #dc3545; display: none;">Password must be
+                            at least 8 characters.</small>
                     </label>
 
                     <label for="password_confirm">Confirm Password <span style="color: red;">*</span>
                         <div style="position: relative; display: flex; align-items: center;">
-                            <input type="password" id="password_confirm" placeholder="Re-enter password" name="password_confirm" minlength="8" required style="width: 100%; box-sizing: border-box; padding-right: 42px; margin: 0 !important; margin-bottom: 0 !important;" oninput="onPasswordConfirmInput(this.value)">
-                            <span role="button" tabindex="0" onclick="togglePasswordVisibility('password_confirm', 'eye_pass_confirm')" class="password-eye-toggle" title="Show/Hide Password">
+                            <input type="password" id="password_confirm" placeholder="Re-enter password"
+                                name="password_confirm" minlength="8" required
+                                style="width: 100%; box-sizing: border-box; padding-right: 42px; margin: 0 !important; margin-bottom: 0 !important;"
+                                oninput="onPasswordConfirmInput(this.value)">
+                            <span role="button" tabindex="0"
+                                onclick="togglePasswordVisibility('password_confirm', 'eye_pass_confirm')"
+                                class="password-eye-toggle" title="Show/Hide Password">
                                 <i class="fa fa-eye" id="eye_pass_confirm"></i>
                             </span>
                         </div>
                         <div id="passMatchFeedback" style="margin-top: 6px; font-size: 0.76rem; display: none;">
-                            <span id="passMatchIcon"><i class="fa fa-check-circle" style="color: #10b981;"></i></span> <span id="passMatchText" style="color: #10b981; font-weight: 600;">Passwords match</span>
+                            <span id="passMatchIcon"><i class="fa fa-check-circle" style="color: #10b981;"></i></span> <span
+                                id="passMatchText" style="color: #10b981; font-weight: 600;">Passwords match</span>
                         </div>
-                        <small id="err_password_confirm" class="field-error" style="color: #dc3545; display: none;">Passwords do not match.</small>
+                        <small id="err_password_confirm" class="field-error"
+                            style="color: #dc3545; display: none;">Passwords do not match.</small>
                     </label>
                 </div>
 
@@ -442,13 +488,53 @@ $prefilledEmail = trim($_GET['email'] ?? ($_POST['email'] ?? ''));
         }
 
         // Attach real-time clear handlers
-        ['name', 'gender', 'year_of_birth', 'mobile', 'email', 'password', 'password_confirm', 'county', 'qualification', 'qualification_other', 'grade_levels', 'teaching_subjects', 'tsc_number'].forEach(id => {
+        ['name', 'gender', 'year_of_birth', 'mobile', 'mobile_confirm', 'email', 'password', 'password_confirm', 'county', 'qualification', 'qualification_other', 'grade_levels', 'teaching_subjects', 'tsc_number'].forEach(id => {
             const el = document.getElementById(id);
             if (el) {
                 el.addEventListener('input', () => clearFieldError(id));
                 el.addEventListener('change', () => clearFieldError(id));
             }
         });
+
+        function normalizeKenyanPhoneClient(val) {
+            const digits = (val || '').replace(/[^0-9]/g, '');
+            if (digits.length === 10 && (digits.startsWith('07') || digits.startsWith('01'))) {
+                return '254' + digits.slice(1);
+            }
+            if (digits.length === 12 && (digits.startsWith('2547') || digits.startsWith('2541'))) {
+                return digits;
+            }
+            if (digits.length === 9 && (digits.startsWith('7') || digits.startsWith('1'))) {
+                return '254' + digits;
+            }
+            return null;
+        }
+
+        function onMobileConfirmInput() {
+            const mobile = document.getElementById('mobile');
+            const confirm = document.getElementById('mobile_confirm');
+            const feedback = document.getElementById('mobileMatchFeedback');
+            const icon = document.getElementById('mobileMatchIcon');
+            const text = document.getElementById('mobileMatchText');
+            if (!mobile || !confirm || !feedback) return;
+
+            if (!confirm.value.trim()) {
+                feedback.style.display = 'none';
+                return;
+            }
+            feedback.style.display = 'block';
+            const n1 = normalizeKenyanPhoneClient(mobile.value);
+            const n2 = normalizeKenyanPhoneClient(confirm.value);
+            if (n1 && n2 && n1 === n2) {
+                icon.innerHTML = '<i class="fa fa-check-circle" style="color: #10b981;"></i>';
+                text.innerText = 'Mobile numbers match';
+                text.style.color = '#10b981';
+            } else {
+                icon.innerHTML = '<i class="fa fa-times-circle" style="color: #dc3545;"></i>';
+                text.innerText = 'Mobile numbers do not match';
+                text.style.color = '#dc3545';
+            }
+        }
 
         function goToStep(stepNumber) {
             let hasError = false;
@@ -458,6 +544,7 @@ $prefilledEmail = trim($_GET['email'] ?? ($_POST['email'] ?? ''));
                 const gender = document.getElementById('gender');
                 const yob = document.getElementById('year_of_birth');
                 const mobile = document.getElementById('mobile');
+                const mobileConfirm = document.getElementById('mobile_confirm');
                 const email = document.getElementById('email');
                 const pass = document.getElementById('password');
                 const passConfirm = document.getElementById('password_confirm');
@@ -466,16 +553,23 @@ $prefilledEmail = trim($_GET['email'] ?? ($_POST['email'] ?? ''));
                 if (!gender.value) { setFieldError('gender'); hasError = true; } else { clearFieldError('gender'); }
                 if (!yob.value || yob.value < 1940 || yob.value > (new Date().getFullYear() - 18)) { setFieldError('year_of_birth'); hasError = true; } else { clearFieldError('year_of_birth'); }
 
-                // Clean phone regex check (07/01/254...)
-                const phoneClean = mobile.value.replace(/[^0-9]/g, '');
-                if (!phoneClean || (phoneClean.length !== 10 && phoneClean.length !== 12 && phoneClean.length !== 9)) {
-                    setFieldError('mobile');
+                // Strict Kenyan mobile check (07/01/2547/2541) + confirmation match
+                const normMobile = normalizeKenyanPhoneClient(mobile.value);
+                const normConfirm = normalizeKenyanPhoneClient(mobileConfirm ? mobileConfirm.value : '');
+                if (!normMobile) {
+                    setFieldError('mobile', 'Please enter a valid Kenyan mobile number (e.g. 0712345678 or 0112345678).');
                     hasError = true;
                 } else {
                     clearFieldError('mobile');
                 }
+                if (!normConfirm || normMobile !== normConfirm) {
+                    setFieldError('mobile_confirm', 'Mobile numbers do not match.');
+                    hasError = true;
+                } else {
+                    clearFieldError('mobile_confirm');
+                }
 
-                if (!email.checkValidity() || !email.value.trim()) { setFieldError('email'); hasError = true; } else { clearFieldError('email'); }
+                if (email.value.trim() !== '' && !email.checkValidity()) { setFieldError('email'); hasError = true; } else { clearFieldError('email'); }
 
                 if (!pass.value || pass.value.length < 8) {
                     setFieldError('password', 'Password must be at least 8 characters.');
@@ -693,7 +787,7 @@ $prefilledEmail = trim($_GET['email'] ?? ($_POST['email'] ?? ''));
             const updateRule = (id, valid) => {
                 const el = document.getElementById(id);
                 if (el) {
-                    el.innerHTML = valid 
+                    el.innerHTML = valid
                         ? '<i class="fa fa-check-circle" style="color: #10b981;"></i> ' + el.innerText.trim()
                         : '<i class="fa fa-circle-xmark" style="color: #cbd5e1;"></i> ' + el.innerText.trim();
                     el.style.color = valid ? '#0f766e' : '#64748b';

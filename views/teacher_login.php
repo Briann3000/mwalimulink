@@ -1,5 +1,5 @@
 <?php
-// views/teacher_login.php - Dedicated Educator Sign In Portal
+// views/teacher_login.php - Dedicated Teacher Sign In Portal
 
 $error_message = null;
 $redirect = trim($_GET['redirect'] ?? ($_POST['redirect'] ?? ''));
@@ -15,35 +15,43 @@ if (is_logged_in() && has_role('teacher')) {
     exit();
 }
 
-// Handle login form submission
+// Handle login form submission (supports phone number and/or email)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validate_csrf();
 
-    $email = strtolower(trim($_POST['email'] ?? ''));
+    $rawIdentifier = trim($_POST['identifier'] ?? ($_POST['email'] ?? ''));
     $password = $_POST['password'] ?? '';
 
-    $rateCheck = check_login_rate_limit($email);
+    $isEmail = str_contains($rawIdentifier, '@');
+    $normalizedPhone = !$isEmail ? normalize_kenyan_phone($rawIdentifier) : null;
+    $rateKey = $isEmail ? strtolower($rawIdentifier) : ($normalizedPhone ?: strtolower($rawIdentifier));
+
+    $rateCheck = check_login_rate_limit($rateKey);
     if (!$rateCheck['allowed']) {
         $error_message = "Too many failed login attempts. Please wait {$rateCheck['retry_after']} minute(s) before trying again.";
-    } elseif (empty($email) || empty($password)) {
-        $error_message = "Please enter both your email address and password.";
+    } elseif (empty($rawIdentifier) || empty($password)) {
+        $error_message = "Please enter both your phone number (or email address) and password.";
     } else {
-        $teacher = R::findOne('teacher', 'email = ?', [$email]);
+        if ($isEmail) {
+            $teacher = R::findOne('teacher', 'email = ?', [strtolower($rawIdentifier)]);
+        } else {
+            $teacher = $normalizedPhone ? find_teacher_by_phone($normalizedPhone) : null;
+        }
 
         if ($teacher && password_verify($password, $teacher->password)) {
             if ($teacher->status === 'suspended') {
-                record_failed_login($email);
-                $error_message = "This educator account has been temporarily suspended by administration. Please contact support.";
+                record_failed_login($rateKey);
+                $error_message = "This teacher account has been temporarily suspended by administration. Please contact support.";
             } else {
-                clear_login_rate_limit($email);
+                clear_login_rate_limit($rateKey);
                 auth_login($teacher, 'teacher');
                 $dest = !empty($redirect) ? $redirect : '/teacher/dashboard';
                 header("Location: $dest");
                 exit();
             }
         } else {
-            record_failed_login($email);
-            $error_message = "Invalid educator email or password.";
+            record_failed_login($rateKey);
+            $error_message = "Invalid phone number/email or password.";
         }
     }
 }
@@ -64,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div style="background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; padding: 12px 14px; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.86rem; display: flex; align-items: flex-start; gap: 8px;">
                 <i class="fa fa-lock" style="margin-top: 2px;"></i>
                 <div>
-                    <strong>Educator Access Required:</strong> Please sign in to view complete school directories and apply for vacancies.
+                    <strong>Teacher Access Required:</strong> Please sign in to view complete school directories and apply for vacancies.
                 </div>
             </div>
         <?php endif; ?>
@@ -82,8 +90,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <div style="margin-bottom: 1.25rem;">
-                <label for="email" style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px;">Email Address</label>
-                <input type="email" name="email" id="email" value="<?= h($_POST['email'] ?? '') ?>" placeholder="e.g. teacher@gmail.com" required style="width: 100%; box-sizing: border-box; height: 44px; margin: 0; background: #ffffff; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem;">
+                <label for="identifier" style="display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 6px;">Phone Number or Email Address</label>
+                <input type="text" name="identifier" id="identifier" autocomplete="username" value="<?= h($_POST['identifier'] ?? ($_POST['email'] ?? '')) ?>" placeholder="e.g. 0712345678 or teacher@gmail.com" required style="width: 100%; box-sizing: border-box; height: 44px; margin: 0; background: #ffffff; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem;">
             </div>
 
             <div style="margin-bottom: 1.5rem;">
@@ -105,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #f1f5f9; text-align: center; font-size: 0.85rem; color: #64748b;">
-            Don't have an educator account? <a href="/register/teacher<?= !empty($redirect) ? '?redirect=' . urlencode($redirect) : '' ?>" style="color: #0f766e; font-weight: 700;">Join for Free &rarr;</a>
+            Don't have a teacher account? <a href="/register/teacher<?= !empty($redirect) ? '?redirect=' . urlencode($redirect) : '' ?>" style="color: #0f766e; font-weight: 700;">Join for Free &rarr;</a>
         </div>
 
         <div style="margin-top: 1rem; text-align: center; font-size: 0.82rem; color: #64748b; background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #f1f5f9;">
