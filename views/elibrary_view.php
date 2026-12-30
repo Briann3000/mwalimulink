@@ -39,7 +39,7 @@ if ($authUser && in_array($userType, ['teacher', 'school'])) {
 
 // Author privacy check
 $isSchool = ($resource->uploader_type === 'school');
-$authorLabel = 'Verified Educator';
+$authorLabel = 'Verified Teacher';
 if ($isSchool && !empty($resource->uploader_name) && !str_contains($resource->uploader_name, 'Admin')) {
   $authorLabel = $resource->uploader_name;
 }
@@ -246,12 +246,12 @@ $isTestMode = env('INTASEND_TEST_MODE', 'true') === 'true';
               </div>
               <div>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 0.86rem; font-weight: 800; color: #0f172a;">Verified Educator</span>
+                  <span style="font-size: 0.86rem; font-weight: 800; color: #0f172a;">Verified Teacher</span>
                   <span
                     style="font-size: 0.68rem; background: #dcfce7; color: #15803d; padding: 1px 6px; border-radius: 10px; font-weight: 800;">Verified
                     Contributor</span>
                 </div>
-                <div style="font-size: 0.75rem; color: #64748b;">Active Educator &bull; CBC Curriculum Contributor</div>
+                <div style="font-size: 0.75rem; color: #64748b;">Active Teacher &bull; CBC Curriculum Contributor</div>
               </div>
             <?php endif; ?>
           </div>
@@ -422,7 +422,7 @@ $isTestMode = env('INTASEND_TEST_MODE', 'true') === 'true';
                   style="font-size: 0.76rem; font-weight: 700; color: #334155; display: block; margin-bottom: 3px;">Email
                   Address for File Delivery *</label>
                 <input type="email" id="directBuyerEmail" value="<?= h($userEmail) ?>" required
-                  placeholder="e.g. educator@gmail.com"
+                  placeholder="e.g. teacher@gmail.com"
                   style="width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; box-sizing: border-box;">
               </div>
               <div>

@@ -158,7 +158,7 @@ $officialWebsiteUrl = !empty($school->website) ? $school->website : ('https://ww
                         <i class="fa fa-id-badge" style="color: #0f766e;"></i> Are you a School Administrator or Headteacher?
                     </h4>
                     <p style="margin: 0; font-size: 0.84rem; color: #64748b; line-height: 1.4;">
-                        Claim this official profile to manage Teaching Practice (TP) student intakes, set departmental quotas, and publish BOM teacher vacancies directly to verified educators.
+                        Claim this official profile to manage Teaching Practice (TP) student intakes, set departmental quotas, and publish BOM teacher vacancies directly to verified teachers.
                     </p>
                 </div>
                 <a href="/register/school?claim_school=<?= urlencode($school->name) ?>" rel="nofollow" style="background: #0f766e; color: white !important; font-size: 0.82rem; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">

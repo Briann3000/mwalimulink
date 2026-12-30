@@ -42,7 +42,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     }
 
     $status = 'success';
-    $message = "You have been successfully unsubscribed from MwalimuLink educator notifications.";
+    $message = "You have been successfully unsubscribed from MwalimuLink teacher notifications.";
 } elseif (!empty($email)) {
     $status = 'error';
     $message = "Invalid email address format provided.";
@@ -62,7 +62,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 Unsubscribed Successfully
             </h1>
             <p style="color: #475569; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
-                <strong><?= htmlspecialchars($email) ?></strong> has been permanently removed from our educator outreach and
+                <strong><?= htmlspecialchars($email) ?></strong> has been permanently removed from our teacher outreach and
                 newsletter list. You will not receive further marketing emails from us.
             </p>
             <div
@@ -106,7 +106,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 Manage Email Preferences
             </h1>
             <p style="color: #475569; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
-                Enter your email address below to unsubscribe from all MwalimuLink educator notifications.
+                Enter your email address below to unsubscribe from all MwalimuLink teacher notifications.
             </p>
             <form method="GET" action="/unsubscribe" style="margin-top: 1.5rem;">
                 <input type="email" name="email" placeholder="e.g. teacher@gmail.com" required

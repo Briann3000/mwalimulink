@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fa fa-school"></i>
             </div>
             <h2 style="margin: 0 0 6px; font-size: 1.45rem; color: #0f172a; font-weight: 800;">School Sign In</h2>
-            <p style="margin: 0; font-size: 0.88rem; color: #64748b;">Post teaching vacancies, search educators, and manage staff.</p>
+            <p style="margin: 0; font-size: 0.88rem; color: #64748b;">Post teaching vacancies, search teachers, and manage staff.</p>
         </div>
 
         <?php if ($notice === 'auth_required'): ?>

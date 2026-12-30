@@ -534,7 +534,7 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
     <div style="max-width: 800px;">
       <h1>E-Library & Teaching Materials Hub</h1>
       <p>Access verified Competency-Based Curriculum (CBC) notes, revision past papers with marking schemes, lesson
-        plans, and schemes of work for Kenyan schools and educators.</p>
+        plans, and schemes of work for Kenyan schools and teachers.</p>
     </div>
 
     <!-- Search Form -->
@@ -675,7 +675,7 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
             $hasUnlocked = user_has_unlocked_resource($res->id, $userId, $userType);
 
             // Clean author display
-            $authorLabel = 'Verified Educator';
+            $authorLabel = 'Verified Teacher';
             $isSchool = ($res->uploader_type === 'school');
             if ($isSchool && !empty($res->uploader_name) && !str_contains($res->uploader_name, 'Admin')) {
               $authorLabel = $res->uploader_name;
@@ -707,7 +707,7 @@ $tiers = ['Junior School', 'Primary', 'Secondary', 'Pre-Primary', 'Teacher Tools
                     <span><strong><?= h($authorLabel) ?></strong></span>
                   <?php else: ?>
                     <i class="fa fa-graduation-cap" style="color: #0f766e;"></i>
-                    <span>Verified Educator</span>
+                    <span>Verified Teacher</span>
                   <?php endif; ?>
                 </div>
               </div>

@@ -288,7 +288,7 @@ $totalPages = ceil($totalCount / $limit);
                     <i class="fa fa-receipt" style="color: #0f766e;"></i> Financial Transactions & Gateway Ledger
                 </h1>
                 <p style="margin: 3px 0 0; font-size: 0.84rem; color: #64748b;">
-                    Audit payments, instantly reconcile M-Pesa receipts, and manually activate educator or school access.
+                    Audit payments, instantly reconcile M-Pesa receipts, and manually activate teacher or school access.
                 </p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -395,10 +395,10 @@ $totalPages = ceil($totalCount / $limit);
                         </div>
                     <?php else: ?>
 
-                        <!-- Matched Educators -->
+                        <!-- Matched Teachers -->
                         <?php if (!empty($lookupResults['teachers'])): ?>
                             <div style="margin-bottom: 1rem;">
-                                <div style="font-size: 0.74rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Matched Educators</div>
+                                <div style="font-size: 0.74rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Matched Teachers</div>
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px;">
                                     <?php foreach ($lookupResults['teachers'] as $t): ?>
                                         <?php
@@ -564,7 +564,7 @@ $totalPages = ceil($totalCount / $limit);
                         <div>
                             <label style="display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 3px;">Account Type</label>
                             <select name="target_user_type" id="manualUserType" onchange="updatePurposeDefault(this.value)" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: white;">
-                                <option value="teacher">Educator / Teacher</option>
+                                <option value="teacher">Teacher / Teacher</option>
                                 <option value="school">School Account</option>
                             </select>
                         </div>
@@ -583,7 +583,7 @@ $totalPages = ceil($totalCount / $limit);
                         <div>
                             <label style="display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 3px;">Access Plan</label>
                             <select name="purpose" id="manualPurpose" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.84rem; background: white;">
-                                <option value="directory_access">Directory Access Pass (Educator)</option>
+                                <option value="directory_access">Directory Access Pass (Teacher)</option>
                                 <option value="school_subscription">School Pro Subscription</option>
                             </select>
                         </div>

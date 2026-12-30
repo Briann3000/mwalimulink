@@ -93,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $endorsement) {
                     You are currently logged in as <strong><?= h($endorsement->teacher_name) ?></strong>. Institutional references must be reviewed and endorsed directly by your referee (<strong><?= h($endorsement->referee_name) ?></strong>).
                 </p>
                 <a href="/teacher/dashboard" style="display: inline-block; background: #0f766e; color: #ffffff !important; font-weight: 600; font-size: 0.84rem; padding: 8px 18px; border-radius: 5px; text-decoration: none;">
-                    Return to Educator Dashboard
+                    Return to Teacher Dashboard
                 </a>
             </div>
         <?php elseif ($endorsement->status === 'endorsed'): ?>
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $endorsement) {
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem;">
                 <h4 style="margin: 0 0 8px; font-size: 0.94rem; color: #0f172a;">Candidate Details:</h4>
                 <div class="resp-grid-2" style="font-size: 0.86rem;">
-                    <div><strong style="color: #64748b;">Educator:</strong> <?= h($endorsement->teacher_name) ?></div>
+                    <div><strong style="color: #64748b;">Teacher:</strong> <?= h($endorsement->teacher_name) ?></div>
                     <div><strong style="color: #64748b;">Institution:</strong> <?= h($endorsement->institution) ?></div>
                     <div><strong style="color: #64748b;">Role Listed:</strong> <?= h($endorsement->role_title) ?></div>
                     <div><strong style="color: #64748b;">Referee:</strong> <?= h($endorsement->referee_name) ?></div>
@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $endorsement) {
 
                 <div style="margin-bottom: 1.25rem;">
                     <label style="font-size: 0.82rem; font-weight: 600; color: #475569; display: block; margin-bottom: 4px;">Referee Notes / Recommendation (Optional):</label>
-                    <textarea name="feedback" rows="3" style="width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem;" placeholder="e.g. Recommended educator with strong classroom engagement and CBC lesson delivery..."></textarea>
+                    <textarea name="feedback" rows="3" style="width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font-size: 0.85rem;" placeholder="e.g. Recommended teacher with strong classroom engagement and CBC lesson delivery..."></textarea>
                 </div>
 
                 <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">

@@ -29,12 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         send_verification_status_email($teacher, 'verified');
                     }
                     log_admin_audit('clearance', 'CLEARANCE_APPROVED', 'teacher', $teacher->id, $teacher->name, "Re-approved via Audit Trail action");
-                    $msg = "Reverted status: Educator " . htmlspecialchars($teacher->name) . " marked as Verified.";
+                    $msg = "Reverted status: Teacher " . htmlspecialchars($teacher->name) . " marked as Verified.";
                 } elseif ($revertAction === 'activate') {
                     $teacher->status = 'available';
                     R::store($teacher);
                     log_admin_audit('teacher', 'ACCOUNT_ACTIVATED', 'teacher', $teacher->id, $teacher->name, "Reactivated via Audit Trail action");
-                    $msg = "Reverted status: Educator " . htmlspecialchars($teacher->name) . " account reactivated.";
+                    $msg = "Reverted status: Teacher " . htmlspecialchars($teacher->name) . " account reactivated.";
                 }
             }
         } elseif ($targetType === 'school' && $targetId > 0) {
@@ -243,7 +243,7 @@ $totalPages = ceil($totalLogs / $limit);
                     <div style="font-size: 1.4rem; font-weight: 800; color: #0284c7; margin-top: 2px;"><?= number_format($statSchools) ?></div>
                 </div>
                 <div style="background: white; border: 1px solid #f3e8ff; border-radius: 8px; padding: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-                    <div style="color: #7e22ce; font-size: 0.74rem; text-transform: uppercase; font-weight: 600;">Educator Accounts</div>
+                    <div style="color: #7e22ce; font-size: 0.74rem; text-transform: uppercase; font-weight: 600;">Teacher Accounts</div>
                     <div style="font-size: 1.4rem; font-weight: 800; color: #9333ea; margin-top: 2px;"><?= number_format($statTeachers) ?></div>
                 </div>
                 <div style="background: white; border: 1px solid #fef3c7; border-radius: 8px; padding: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
@@ -263,7 +263,7 @@ $totalPages = ceil($totalLogs / $limit);
                             <option value="all">All Event Categories</option>
                             <option value="clearance" <?= $category === 'clearance' ? 'selected' : '' ?>>Clearances & Verifications</option>
                             <option value="school" <?= $category === 'school' ? 'selected' : '' ?>>School Subscriptions & Status</option>
-                            <option value="teacher" <?= $category === 'teacher' ? 'selected' : '' ?>>Educator Accounts</option>
+                            <option value="teacher" <?= $category === 'teacher' ? 'selected' : '' ?>>Teacher Accounts</option>
                             <option value="job" <?= $category === 'job' ? 'selected' : '' ?>>Job Vacancies</option>
                             <option value="publication" <?= $category === 'publication' ? 'selected' : '' ?>>Publications Hub</option>
                             <option value="security" <?= $category === 'security' ? 'selected' : '' ?>>Security & Logins</option>
@@ -384,7 +384,7 @@ $totalPages = ceil($totalLogs / $limit);
                                                         <input type="hidden" name="audit_id" value="<?= $log->id ?>">
                                                         <input type="hidden" name="target_id" value="<?= $log->target_id ?>">
                                                         <input type="hidden" name="target_type" value="teacher">
-                                                        <button type="submit" name="revert_action" value="reapprove" onclick="return confirm('Re-approve clearance for this educator?')" style="display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: transparent; padding: 8px 14px; font-size: 0.82rem; color: #166534; font-weight: 600; cursor: pointer; text-align: left;" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='transparent'">
+                                                        <button type="submit" name="revert_action" value="reapprove" onclick="return confirm('Re-approve clearance for this teacher?')" style="display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: transparent; padding: 8px 14px; font-size: 0.82rem; color: #166534; font-weight: 600; cursor: pointer; text-align: left;" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='transparent'">
                                                             <i class="fa fa-check-circle" style="width: 16px;"></i> Re-Approve Clearance
                                                         </button>
                                                     </form>

@@ -1,5 +1,5 @@
 <?php
-// views/teacher_job_apply.php - Modern 1-Click Educator Application Experience
+// views/teacher_job_apply.php - Modern 1-Click Teacher Application Experience
 require_auth('teacher');
 
 $authUser = auth_user();
@@ -214,7 +214,7 @@ if (!$job->id) {
                                     <?= h($teacher->name) ?>
                                     <?php if ($teacher->verification_status === 'verified'): ?>
                                         <span style="background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; margin-left: 6px;">
-                                            ✓ Verified Educator
+                                            ✓ Verified Teacher
                                         </span>
                                     <?php elseif (!empty($teacher->good_conduct_doc)): ?>
                                         <span style="background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; margin-left: 6px;">
@@ -330,7 +330,7 @@ if (!$job->id) {
                                         <?= h($teacher->name) ?>
                                         <?php if ($teacher->verification_status === 'verified'): ?>
                                             <span style="background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; margin-left: 6px;">
-                                                ✓ Verified Educator
+                                                ✓ Verified Teacher
                                             </span>
                                         <?php endif; ?>
                                     </h4>
@@ -370,7 +370,7 @@ if (!$job->id) {
                         </div>
 
                         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #1e40af;">
-                            <span><i class="fa fa-file-pdf"></i> Standardized MwalimuLink Educator CV will be attached</span>
+                            <span><i class="fa fa-file-pdf"></i> Standardized MwalimuLink Teacher CV will be attached</span>
                             <a href="/teacher/cv/preview?id=<?= $teacher->id ?>" target="_blank" style="color: #1e40af; font-weight: 700; text-decoration: underline;">
                                 View Full CV &rarr;
                             </a>

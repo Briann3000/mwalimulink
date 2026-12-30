@@ -38,7 +38,7 @@ $pdfSrc = $publication->pdf_url ?? ($publication->pdf_path ?? null);
 
 // Dynamic Academic Citations (Springer / APA 7th / Harvard / BibTeX)
 $pubYear = date('Y', strtotime($publication->created_at ?? 'now'));
-$pubAuthor = trim($publication->author ?? 'Educator Author');
+$pubAuthor = trim($publication->author ?? 'Teacher Author');
 $pubTitle = trim($publication->title ?? 'Untitled Publication');
 $currentUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://" . ($_SERVER['HTTP_HOST'] ?? 'mwalimu.info') . "/publications/view?id=" . ($publication->id ?? 1);
 
@@ -108,8 +108,8 @@ if (!empty($publication->references)) {
         <div class="pub-author-strip">
           <div class="author-circle"><i class="fa-solid fa-user-graduate"></i></div>
           <div class="author-details">
-            <div class="author-name-lg"><?= h($publication->author ?? 'Educator Author') ?></div>
-            <div class="author-role-lg"><?= h($publication->author_role ?? 'Senior Educator / Curriculum Researcher') ?>
+            <div class="author-name-lg"><?= h($publication->author ?? 'Teacher Author') ?></div>
+            <div class="author-role-lg"><?= h($publication->author_role ?? 'Senior Teacher / Curriculum Researcher') ?>
             </div>
           </div>
         </div>
@@ -255,10 +255,10 @@ if (!empty($publication->references)) {
         </div>
       </section>
 
-      <!-- Social Share & Educator Attribution Footer -->
+      <!-- Social Share & Teacher Attribution Footer -->
       <footer class="pub-article-footer">
         <div class="share-box">
-          <span>Share this research with fellow educators:</span>
+          <span>Share this research with fellow teachers:</span>
           <div class="share-buttons">
             <a href="https://wa.me/?text=<?= urlencode(($publication->title ?? '') . ' - Read on MwalimuLink: ' . $currentUrl) ?>"
               target="_blank" class="share-btn share-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>

@@ -270,7 +270,7 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                         <?= nl2br(h($job->description)) ?>
                     <?php else: ?>
                         <p style="color: #64748b;">
-                            <?= h($institutionName) ?> is seeking a qualified, passionate educator to fill the position of <strong><?= h($job->title) ?></strong>. Interested candidates should review the requirements below.
+                            <?= h($institutionName) ?> is seeking a qualified, passionate teacher to fill the position of <strong><?= h($job->title) ?></strong>. Interested candidates should review the requirements below.
                         </p>
                     <?php endif; ?>
                 </div>
@@ -378,7 +378,7 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                             <!-- Guest Conversion Trigger Box -->
                             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.15rem; text-align: left;">
                                 <div style="font-size: 0.82rem; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-                                    <i class="fa fa-graduation-cap" style="color: #0f766e;"></i> Direct Educator Application
+                                    <i class="fa fa-graduation-cap" style="color: #0f766e;"></i> Direct Teacher Application
                                 </div>
                                 <p style="margin: 0 0 10px; font-size: 0.84rem; color: #64748b; line-height: 1.5;">
                                     Apply with your verified TSC registration and MwalimuLink digital CV package.
@@ -386,7 +386,7 @@ $waMessage = "🇰🇪 TEACHING VACANCY: " . $job->title . "\n"
                                 <div style="display: flex; flex-direction: column; gap: 8px;">
                                     <a href="/login/teacher?redirect=<?= urlencode('/teacher/apply?job_id=' . $job->id) ?>" rel="nofollow"
                                         style="background: #0f766e; color: white !important; font-size: 0.86rem; font-weight: 700; padding: 9px 14px; border-radius: 6px; text-decoration: none; text-align: center;">
-                                        Educator Sign In to Apply
+                                        Teacher Sign In to Apply
                                     </a>
                                     <a href="/register/teacher" rel="nofollow"
                                         style="background: white; color: #0f766e !important; border: 1px solid #0f766e; font-size: 0.86rem; font-weight: 700; padding: 8px 14px; border-radius: 6px; text-decoration: none; text-align: center;">

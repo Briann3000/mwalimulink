@@ -235,7 +235,7 @@ if (!function_exists('chat_msg_time')) {
                             <?= h($selectedCategory->name ?? 'General Chat') ?>
                         </strong>
                         <span style="font-size: 0.74rem; color: #64748b;">
-                            <?= h($selectedCategory->description ?? 'Live educator conversation channel') ?>
+                            <?= h($selectedCategory->description ?? 'Live teacher conversation channel') ?>
                         </span>
                     </div>
                     <!-- In-Chat Search Bar -->
@@ -453,7 +453,7 @@ if (!function_exists('chat_msg_time')) {
                         <div
                             style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                             <span style="font-size: 0.86rem; color: #64748b;">
-                                Sign in to post in this room and connect with educators.
+                                Sign in to post in this room and connect with teachers.
                             </span>
                             <a href="/login?redirect=/forum?category=<?= urlencode($selectedCategory->slug ?? 'general-chat') ?>"
                                 class="btn-primary"
@@ -487,7 +487,7 @@ if (!function_exists('chat_msg_time')) {
                     <h3 id="modalName" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: white;">Teacher
                     </h3>
                     <span id="modalRoleBadge"
-                        style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 2px;">Educator</span>
+                        style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 2px;">Teacher</span>
                 </div>
             </div>
             <button type="button" onclick="closeAuthorModal()"
@@ -512,7 +512,7 @@ if (!function_exists('chat_msg_time')) {
                     </a>
                     <button type="button" id="modalReportBtn" onclick="openReportModal()"
                         style="background: #ffffff; border: 1px solid #cbd5e1; color: #64748b; font-weight: 600; font-size: 0.82rem; padding: 8px; border-radius: 6px; cursor: pointer;">
-                        Report Educator
+                        Report Teacher
                     </button>
                 <?php else: ?>
                     <a href="/login?redirect=/forum"
@@ -529,12 +529,12 @@ if (!function_exists('chat_msg_time')) {
     </div>
 </div>
 
-<!-- Report Educator Modal -->
+<!-- Report Teacher Modal -->
 <div id="reportEducatorModal"
     style="display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); align-items: center; justify-content: center; padding: 1rem;">
     <div
         style="background: white; border-radius: 12px; width: 100%; max-width: 360px; overflow: hidden; border: 1px solid #e2e8f0; padding: 1.25rem;">
-        <h4 style="margin: 0 0 10px; font-size: 1rem; color: #0f172a; font-weight: 700;">Report Educator</h4>
+        <h4 style="margin: 0 0 10px; font-size: 1rem; color: #0f172a; font-weight: 700;">Report Teacher</h4>
         <form onsubmit="submitEducatorReport(event)">
             <input type="hidden" id="reportTargetUserId" value="">
             <input type="hidden" id="reportTargetUserRole" value="teacher">
@@ -673,8 +673,8 @@ if (!function_exists('chat_msg_time')) {
     function openAuthorModal(name, subjects, county, userId, userRole, initial) {
         selectedAuthorTarget = { id: userId, role: userRole, name: name };
         document.getElementById('modalAvatar').innerText = initial || 'T';
-        document.getElementById('modalName').innerText = name || 'Educator';
-        document.getElementById('modalRoleBadge').innerText = userRole === 'school' ? 'School Administrator' : 'Verified Educator';
+        document.getElementById('modalName').innerText = name || 'Teacher';
+        document.getElementById('modalRoleBadge').innerText = userRole === 'school' ? 'School Administrator' : 'Verified Teacher';
         document.getElementById('modalSubjects').innerText = subjects || 'General Education';
         document.getElementById('modalCounty').innerText = county || 'Kenya';
 

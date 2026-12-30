@@ -2,7 +2,7 @@
   <!-- Hero Section -->
   <section class="about-hero">
     <div class="about-container">
-      <div class="about-hero-badge"><i class="fa-solid fa-graduation-cap"></i> Empowering Kenya's 350,000+ Educators</div>
+      <div class="about-hero-badge"><i class="fa-solid fa-graduation-cap"></i> Empowering Kenya's 350,000+ Teachers</div>
       <h1 class="about-hero-title">Connecting Kenya's Finest Teachers with Forward-Thinking Schools</h1>
       <p class="about-hero-subtitle">
         A flagship innovation of <strong>Schools Net Kenya</strong>, MwalimuLink is Kenya's premier centralized educational career network, dedicated to eliminating teacher-school recruitment friction across all 47 counties.
@@ -23,7 +23,7 @@
       <div class="section-title-box">
         <span class="section-badge"><i class="fa-solid fa-route"></i> Streamlined Process</span>
         <h2 class="section-heading">How MwalimuLink Works</h2>
-        <p class="section-subheading">A simple, transparent workflow connecting talented educators directly with school administrators.</p>
+        <p class="section-subheading">A simple, transparent workflow connecting talented teachers directly with school administrators.</p>
       </div>
 
       <div class="workflow-comparison">
@@ -93,7 +93,7 @@
               <div class="step-idx">3</div>
               <div class="step-info">
                 <strong>Filter Certified Talent</strong>
-                <p>Search our candidate database of verified educators with instant filtering by county and subject mastery.</p>
+                <p>Search our candidate database of verified teachers with instant filtering by county and subject mastery.</p>
               </div>
             </div>
             <div class="step-item">
@@ -122,12 +122,12 @@
           <div class="card-icon-bubble"><i class="fa-solid fa-eye"></i></div>
           <h3>Our Strategic Vision</h3>
           <p>
-            To establish an equitable, transparent, and digitally empowered educational landscape where every school in Kenya has immediate access to certified, passionate educators, and every teacher can build a rewarding, sustainable career.
+            To establish an equitable, transparent, and digitally empowered educational landscape where every school in Kenya has immediate access to certified, passionate teachers, and every teacher can build a rewarding, sustainable career.
           </p>
           <ul class="feature-bullets">
             <li><i class="fa-solid fa-check"></i> Standardized teacher competency and credential verification</li>
             <li><i class="fa-solid fa-check"></i> Seamless transition from Teaching Practice (TP) to full-time appointment</li>
-            <li><i class="fa-solid fa-check"></i> International educational placement pathways for Kenyan educators</li>
+            <li><i class="fa-solid fa-check"></i> International educational placement pathways for Kenyan teachers</li>
           </ul>
         </div>
 
@@ -135,7 +135,7 @@
           <div class="card-icon-bubble"><i class="fa-solid fa-bullseye"></i></div>
           <h3>Our Core Mission</h3>
           <p>
-            To leverage technology, data analytics, and deep pedagogical insights to streamline teacher recruitment, eliminate placement delays, and enrich educator professional development across public, private, and international institutions.
+            To leverage technology, data analytics, and deep pedagogical insights to streamline teacher recruitment, eliminate placement delays, and enrich teacher professional development across public, private, and international institutions.
           </p>
           <ul class="feature-bullets">
             <li><i class="fa-solid fa-check"></i> 100% zero-cost registration and vacancy discovery for teachers</li>
@@ -206,7 +206,7 @@
             <span class="pillar-number">04</span>
             <div class="pillar-icon"><i class="fa-solid fa-newspaper"></i></div>
           </div>
-          <h4>Educator Publications Hub</h4>
+          <h4>Teacher Publications Hub</h4>
           <p>
             Peer-reviewed pedagogical papers, CBC lesson adaptations, academic research findings, and classroom innovations authored by practicing teachers and scholars.
           </p>
@@ -220,7 +220,7 @@
       <div class="section-title-box">
         <span class="section-badge"><i class="fa-solid fa-map-location-dot"></i> Nationwide Impact</span>
         <h2 class="section-heading">47-County Reach & Impact</h2>
-        <p class="section-subheading">Connecting educators and classrooms from coast to border with verified digital access.</p>
+        <p class="section-subheading">Connecting teachers and classrooms from coast to border with verified digital access.</p>
       </div>
 
       <div class="reach-metrics-grid">
@@ -237,7 +237,7 @@
         <div class="reach-stat-card">
           <div class="stat-number">100%</div>
           <div class="stat-label">Digital Transparency</div>
-          <p>Direct communication between schools and qualified educators without untrusted intermediaries.</p>
+          <p>Direct communication between schools and qualified teachers without untrusted intermediaries.</p>
         </div>
       </div>
 
@@ -266,7 +266,7 @@
     <section class="about-cta-section">
       <div class="cta-inner-card">
         <h3>Ready to Transform Your Educational Journey?</h3>
-        <p>Join thousands of educators and hundreds of leading institutions building the future of Kenyan education today.</p>
+        <p>Join thousands of teachers and hundreds of leading institutions building the future of Kenyan education today.</p>
         <div class="cta-buttons">
           <a href="/register/teacher" class="btn-cta-primary"><i class="fa-solid fa-user-plus"></i> Join as Teacher</a>
           <a href="/register/school" class="btn-cta-school"><i class="fa-solid fa-school"></i> Register School</a>

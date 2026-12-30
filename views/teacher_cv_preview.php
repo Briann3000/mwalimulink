@@ -1,5 +1,5 @@
 <?php
-// views/teacher_cv_preview.php - Clean Printable Educator CV Preview
+// views/teacher_cv_preview.php - Clean Printable Teacher CV Preview
 require_auth();
 
 $authUser = auth_user();
@@ -35,7 +35,7 @@ if ($isSchool && !school_has_pro($authUser['user_id'])) {
     echo "<div style='max-width: 600px; margin: 3rem auto; padding: 2rem; background: white; border: 1px solid #fed7aa; border-radius: 10px; text-align: center; font-family: system-ui, -apple-system, sans-serif;'>
         <div style='font-size: 2.5rem; margin-bottom: 1rem;'>🔒</div>
         <h2 style='color: #9a3412; margin: 0 0 0.5rem;'>Institutional Pro Required</h2>
-        <p style='color: #64748b; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem;'>Access to full educator resumes, verified documents, and candidate CV downloads is an exclusive feature for Pro institutions.</p>
+        <p style='color: #64748b; font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem;'>Access to full teacher resumes, verified documents, and candidate CV downloads is an exclusive feature for Pro institutions.</p>
         <a href='/school/subscribe' style='display: inline-block; background: #0f766e; color: white; padding: 10px 22px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem;'>Upgrade to Pro Account &rarr;</a>
     </div>";
     exit();
@@ -50,7 +50,7 @@ if (!empty($teacher->cv_data)) {
 $isLivePost = ($_SERVER['REQUEST_METHOD'] === 'POST');
 
 if ($isLivePost) {
-    $fullName = trim($_POST['full_name'] ?? ($teacher->name ?: 'Educator Name'));
+    $fullName = trim($_POST['full_name'] ?? ($teacher->name ?: 'Teacher Name'));
     $email = trim($_POST['email'] ?? ($teacher->email ?: ''));
     $phone = trim($_POST['phone'] ?? ($teacher->mobile ?: ''));
     $county = trim($_POST['county'] ?? ($teacher->county ?: 'Kenya'));
@@ -156,7 +156,7 @@ if ($isLivePost) {
     $includePhoto = !empty($cvData['include_photo']);
     $photoPath = !empty($teacher->profile_picture) ? $teacher->profile_picture : '';
 
-    $fullName = $cvData['personal']['name'] ?? ($teacher->name ?: 'Educator Name');
+    $fullName = $cvData['personal']['name'] ?? ($teacher->name ?: 'Teacher Name');
     $email = $cvData['personal']['email'] ?? ($teacher->email ?: '');
     $phone = $cvData['personal']['phone'] ?? ($teacher->mobile ?: '');
     $county = $cvData['personal']['county'] ?? ($teacher->county ?: 'Kenya');
@@ -750,7 +750,7 @@ $isVerified = (($teacher->verification_status ?? '') === 'verified');
             <div class="header-text-block">
                 <h1 class="cv-name"><?= h($fullName) ?></h1>
                 <div class="cv-tagline">
-                    <?= h($subjDisplay ? $subjDisplay . ' Educator' : 'Professional Educator') ?>
+                    <?= h($subjDisplay ? $subjDisplay . ' Teacher' : 'Professional Teacher') ?>
                     <?php if (!empty($teacher->qualification)): ?>
                         &bull; <?= h($teacher->qualification) ?>
                     <?php endif; ?>
@@ -778,7 +778,7 @@ $isVerified = (($teacher->verification_status ?? '') === 'verified');
                     <?php endif; ?>
                     <?php if ($isVerified): ?>
                         <span style="color: #166534; font-weight: bold;">
-                            <i class="fa fa-shield-check"></i> Verified Educator
+                            <i class="fa fa-shield-check"></i> Verified Teacher
                         </span>
                     <?php endif; ?>
                 </div>
@@ -948,7 +948,7 @@ $isVerified = (($teacher->verification_status ?? '') === 'verified');
                                 <?php endif; ?>
                             </div>
                             <div style="color: #0f766e; font-weight: 600; font-size: 0.84rem;">
-                                <?= h($ref['title'] ?? 'Educator / Administrator') ?></div>
+                                <?= h($ref['title'] ?? 'Teacher / Administrator') ?></div>
                             <div style="color: #475569; font-size: 0.84rem;"><?= h($ref['institution'] ?? '') ?></div>
                             <?php if (!empty($ref['phone'])): ?>
                                 <div style="font-size: 0.82rem; margin-top: 3px;"><i class="fa fa-phone"></i>
@@ -985,7 +985,7 @@ $isVerified = (($teacher->verification_status ?? '') === 'verified');
             const element = document.querySelector('.cv-paper-container');
             if (!element) return;
 
-            const teacherName = <?= json_encode(preg_replace('/[^a-zA-Z0-9_\-]/', '_', $fullName) ?: 'Educator') ?>;
+            const teacherName = <?= json_encode(preg_replace('/[^a-zA-Z0-9_\-]/', '_', $fullName) ?: 'Teacher') ?>;
             const opt = {
                 margin: [10, 10, 10, 10],
                 filename: `${teacherName}_CV.pdf`,
@@ -1157,7 +1157,7 @@ $isVerified = (($teacher->verification_status ?? '') === 'verified');
                 type: 'application/msword;charset=utf-8'
             });
 
-            const teacherName = <?= json_encode(preg_replace('/[^a-zA-Z0-9_\-]/', '_', $fullName) ?: 'Educator') ?>;
+            const teacherName = <?= json_encode(preg_replace('/[^a-zA-Z0-9_\-]/', '_', $fullName) ?: 'Teacher') ?>;
             const filename = `${teacherName}_CV.doc`;
 
             const downloadLink = document.createElement('a');

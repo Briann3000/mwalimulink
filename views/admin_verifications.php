@@ -204,7 +204,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                         <i class="fa fa-arrow-left"></i> Back to Admin Dashboard
                     </a>
                     <h2 style="margin: 0; color: #0f172a; font-size: 1.35rem; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa fa-shield-halved" style="color: #0f766e;"></i> Educator Clearance Queue
+                        <i class="fa fa-shield-halved" style="color: #0f766e;"></i> Teacher Clearance Queue
                     </h2>
                 </div>
                 <div style="display: flex; gap: 8px;">
@@ -275,7 +275,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                                             <input type="checkbox" id="select-all-tsc" onchange="toggleSelectAll('tsc-checkbox', this.checked, 'tsc-selected-count')" style="width: 16px; height: 16px; cursor: pointer;">
                                         </th>
                                         <th style="padding: 10px;">Timestamp</th>
-                                        <th style="padding: 10px;">Educator</th>
+                                        <th style="padding: 10px;">Teacher</th>
                                         <th style="padding: 10px;">TSC Number</th>
                                         <th style="padding: 10px;">Portal Match</th>
                                         <th style="padding: 10px;">Score</th>
@@ -364,7 +364,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                                 <i class="fa fa-file-shield"></i> Pending Document Audits (<?= count($pendingTeachers) ?>)
                             </h3>
                             <p style="margin: 3px 0 0; font-size: 0.8rem; color: #64748b;">
-                                Educators who uploaded Police Clearance / Good Conduct certificates for manual review.
+                                Teachers who uploaded Police Clearance / Good Conduct certificates for manual review.
                             </p>
                         </div>
 
@@ -398,7 +398,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                                         <th style="padding: 10px; width: 36px; text-align: center;">
                                             <input type="checkbox" id="select-all-docs" onchange="toggleSelectAll('doc-checkbox', this.checked, 'doc-selected-count')" style="width: 16px; height: 16px; cursor: pointer;">
                                         </th>
-                                        <th style="padding: 10px;">Educator</th>
+                                        <th style="padding: 10px;">Teacher</th>
                                         <th style="padding: 10px;">Cert Serial / Dates</th>
                                         <th style="padding: 10px;">Document</th>
                                         <th style="padding: 10px;">Reference</th>
@@ -461,7 +461,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                     <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
                         <thead>
                             <tr style="border-bottom: 2px solid #e2e8f0; text-align: left; color: #64748b; background: #f8fafc;">
-                                <th style="padding: 10px;">Educator</th>
+                                <th style="padding: 10px;">Teacher</th>
                                 <th style="padding: 10px;">Serial No</th>
                                 <th style="padding: 10px;">Status</th>
                                 <th style="padding: 10px;">Document</th>
@@ -508,7 +508,7 @@ $allTeachersWithDocs = R::find('teacher', "good_conduct_doc IS NOT NULL OR good_
                                     </td>
                                     <td style="padding: 10px; text-align: right;">
                                         <div style="display: inline-flex; gap: 4px; justify-content: flex-end;">
-                                            <button type="button" onclick="submitSingleAction(<?= $t->id ?>, 0, 'approve')" style="background: #16a34a; color: white !important; font-size: 0.72rem; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer;" title="Verify Educator">
+                                            <button type="button" onclick="submitSingleAction(<?= $t->id ?>, 0, 'approve')" style="background: #16a34a; color: white !important; font-size: 0.72rem; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer;" title="Verify Teacher">
                                                 Verify
                                             </button>
                                             <button type="button" onclick="promptSingleReject(<?= $t->id ?>, 0, '<?= addslashes(h($t->name)) ?>')" style="background: #ef4444; color: white !important; font-size: 0.72rem; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer;" title="Reject Clearance">
@@ -575,7 +575,7 @@ function executeBulkReject(formId, actionInputId, notesInputId) {
         alert('Please select at least one record to proceed.');
         return;
     }
-    const reason = prompt('Enter the rejection reason for the ' + checkedBoxes.length + ' selected records (will be emailed to educators):', 'Details could not be verified against official TSC records.');
+    const reason = prompt('Enter the rejection reason for the ' + checkedBoxes.length + ' selected records (will be emailed to teachers):', 'Details could not be verified against official TSC records.');
     if (reason !== null) {
         document.getElementById(notesInputId).value = reason;
         document.getElementById(actionInputId).value = 'bulk_reject';
@@ -592,7 +592,7 @@ function submitSingleAction(teacherId, logId, action) {
 }
 
 function promptSingleReject(teacherId, logId, teacherName) {
-    const reason = prompt('Enter the reason for rejecting / flagging ' + teacherName + ' clearance (will be emailed to educator):', 'Details could not be verified against official registry.');
+    const reason = prompt('Enter the reason for rejecting / flagging ' + teacherName + ' clearance (will be emailed to teacher):', 'Details could not be verified against official registry.');
     if (reason !== null) {
         document.getElementById('single-teacher-id').value = teacherId;
         document.getElementById('single-log-id').value = logId;

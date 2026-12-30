@@ -364,7 +364,7 @@ if (!function_exists('forum_detail_time')) {
                     <p
                         style="margin: 0 0 1.25rem; font-size: 0.88rem; color: #15803d; max-width: 480px; margin-left: auto; margin-right: auto;">
                         Sign in or register your free teacher account to post responses, connect with colleagues, and
-                        message educators directly.
+                        message teachers directly.
                     </p>
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
                         <a href="/login?redirect=<?= urlencode('/forum/thread?id=' . $thread->id) ?>"

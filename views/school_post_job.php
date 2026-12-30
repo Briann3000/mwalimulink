@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <h2 style="margin: 0; font-size: 1.4rem; color: #0f172a;">Post a Teaching Vacancy</h2>
                     <p style="margin: 4px 0 0; font-size: 0.85rem; color: #64748b;">
-                        Reach thousands of qualified educators actively searching for openings.
+                        Reach thousands of qualified teachers actively searching for openings.
                     </p>
                 </div>
                 <div>

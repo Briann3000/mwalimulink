@@ -232,7 +232,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     School Directory Badge</strong>
                                 <span
                                     style="font-size: 0.82rem; color: #64748b; line-height: 1.4; display: block;">Prominent
-                                    verified school badge in the public directory, attracting high-caliber educators
+                                    verified school badge in the public directory, attracting high-caliber teachers
                                     across all 47 counties.</span>
                             </div>
                         </div>

@@ -104,7 +104,7 @@ if (!empty($grade)) {
 // Combine conditions
 $query = implode(' AND ', $conditions);
 
-// Fetch filtered results with pagination (Verified educators rank first)
+// Fetch filtered results with pagination (Verified teachers rank first)
 $totalTeachers = R::count('teacher', $query, $params);
 $teachers = R::find(
     'teacher',
@@ -124,7 +124,7 @@ $totalPages = ceil($totalTeachers / $limit);
         <div style="margin-bottom: 2rem;">
             <h2 style="margin: 0 0 4px; font-size: 1.4rem; color: #0f172a;">Search & Recruit Teachers</h2>
             <p style="margin: 0; font-size: 0.85rem; color: #64748b;">
-                Browse over <?= number_format($totalTeachers) ?> verified educators across Kenya.
+                Browse over <?= number_format($totalTeachers) ?> verified teachers across Kenya.
             </p>
         </div>
 
@@ -309,7 +309,7 @@ $totalPages = ceil($totalTeachers / $limit);
                         <div
                             style="border-top: 1px solid #f1f5f9; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
                             <?php if ($isPro): ?>
-                                <a href="mailto:<?= h($teacher->email) ?>?subject=<?= urlencode("Teaching Opportunity at " . ($school->name ?: 'our school')) ?>&body=<?= urlencode("Dear " . ($teacher->name ?: 'Teacher') . ",\n\nWe viewed your educator profile on MwalimuLink and would like to discuss potential teaching opportunities at " . ($school->name ?: 'our school') . ".\n\nBest regards,\n" . ($school->name ?: 'School Administration')) ?>"
+                                <a href="mailto:<?= h($teacher->email) ?>?subject=<?= urlencode("Teaching Opportunity at " . ($school->name ?: 'our school')) ?>&body=<?= urlencode("Dear " . ($teacher->name ?: 'Teacher') . ",\n\nWe viewed your teacher profile on MwalimuLink and would like to discuss potential teaching opportunities at " . ($school->name ?: 'our school') . ".\n\nBest regards,\n" . ($school->name ?: 'School Administration')) ?>"
                                     style="background: #0f766e; color: white !important; font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                                     <i class="fa fa-envelope"></i> Contact Candidate
                                 </a>

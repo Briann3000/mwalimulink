@@ -118,7 +118,7 @@ try {
         }
       }
       if (empty($reqPills)) {
-        $reqPills = ['TSC Registered', 'Qualified Educator', $curriculum];
+        $reqPills = ['TSC Registered', 'Qualified Teacher', $curriculum];
       }
 
       $landingJobs[] = [
@@ -1145,10 +1145,10 @@ try {
       <div class="hero-box">
 
         <h1 class="hero-title">
-          Connecting Outstanding Educators with Leading Schools Across <span class="highlight">Kenya</span>
+          Connecting Outstanding Teachers with Leading Schools Across <span class="highlight">Kenya</span>
         </h1>
         <p class="hero-subtitle">
-          Whether you are an institution recruiting vetted teaching talent, an educator advancing your career, or a
+          Whether you are an institution recruiting vetted teaching talent, a teacher advancing your career, or a
           student teacher seeking Teaching Practice (TP) placement — MwalimuLink bridges the gap.
         </p>
         <div class="hero-cta-group">
@@ -1175,7 +1175,7 @@ try {
           </div>
         </div>
       </div>
-      <!-- Right column intentionally open for background educator visual -->
+      <!-- Right column intentionally open for background teacher visual -->
       <div class="hero-visual-space"></div>
     </div>
   </section>
@@ -1234,7 +1234,7 @@ try {
         <span class="section-tag">Designed for Kenyan Education</span>
         <h2 class="section-title">One Platform for Every Stakeholder</h2>
         <p class="section-desc">Tailored recruitment workflows, candidate discovery, and placement solutions built
-          specifically for schools and educators.</p>
+          specifically for schools and teachers.</p>
       </div>
 
       <div class="audience-grid">
@@ -1268,13 +1268,13 @@ try {
             <div class="audience-icon">
               <i class="fa-solid fa-chalkboard-user"></i>
             </div>
-            <h3 class="audience-title">Teachers & Educators</h3>
+            <h3 class="audience-title">Teachers & Teachers</h3>
             <p class="audience-text">
               100% free lifetime membership for teachers. Get discovered by leading public and private schools across
               Kenya.
             </p>
             <ul class="audience-feature-list">
-              <li><i class="fa-solid fa-circle-check"></i> Create a professional educator profile</li>
+              <li><i class="fa-solid fa-circle-check"></i> Create a professional teacher profile</li>
               <li><i class="fa-solid fa-circle-check"></i> Apply to verified vacancies with 1-click</li>
               <li><i class="fa-solid fa-circle-check"></i> Track application status milestones</li>
               <li><i class="fa-solid fa-circle-check"></i> Direct inquiries with school leadership</li>
@@ -1364,7 +1364,7 @@ try {
           <div class="step-number">1</div>
           <h3 class="step-title">Create & Verify Account</h3>
           <p class="step-desc">
-            Institutions register their school profile and recruitment roles. Educators create a free account
+            Institutions register their school profile and recruitment roles. Teachers create a free account
             highlighting their subject combinations, TSC status, and academic experience.
           </p>
         </div>
@@ -1373,7 +1373,7 @@ try {
           <div class="step-number">2</div>
           <h3 class="step-title">Post & Discover Openings</h3>
           <p class="step-desc">
-            Schools publish active job vacancies or TP placement capacities. Qualified educators browse listings and
+            Schools publish active job vacancies or TP placement capacities. Qualified teachers browse listings and
             submit instant, secure applications directly to school administration.
           </p>
         </div>
@@ -1383,7 +1383,7 @@ try {
           <h3 class="step-title">Interview & Secure Placement</h3>
           <p class="step-desc">
             Schools review candidate credentials, schedule in-person or virtual interviews, send real-time notification
-            updates, and onboard educators with confidence.
+            updates, and onboard teachers with confidence.
           </p>
         </div>
       </div>
@@ -1444,7 +1444,7 @@ try {
   <section class="landing-section landing-jobs">
     <div class="landing-container">
       <div class="section-header">
-        <span class="section-tag">Educator Opportunities</span>
+        <span class="section-tag">Teacher Opportunities</span>
         <h2 class="section-title">Latest Teaching Vacancies</h2>
         <p class="section-desc">Openings from registered institutions looking for qualified Kenyan teaching
           talent.</p>
@@ -1504,7 +1504,7 @@ try {
           <div class="job-card-item">
             <div>
               <div class="job-role-header">
-                <h4 class="job-role-title"><a href="/jobs" style="color: inherit; text-decoration: none;">CBC Lead Educator (Grade 4–6 English & Social Studies)</a></h4>
+                <h4 class="job-role-title"><a href="/jobs" style="color: inherit; text-decoration: none;">CBC Lead Teacher (Grade 4–6 English & Social Studies)</a></h4>
                 <span class="job-type-pill">Full-Time</span>
               </div>
               <div class="job-school-info">
@@ -1602,7 +1602,7 @@ try {
       <div class="cta-box">
         <h2 class="cta-title">Ready to Elevate Your School's Faculty or Teaching Career?</h2>
         <p class="cta-desc">
-          Join thousands of educators and accredited schools already collaborating on Kenya's dedicated recruitment
+          Join thousands of teachers and accredited schools already collaborating on Kenya's dedicated recruitment
           platform.
         </p>
         <div class="cta-btn-group">
