@@ -64,7 +64,7 @@ if (!is_array($unsubList))
     $unsubList = [];
 
 echo "\n=======================================================\n";
-echo "  MwalimuLink Verified Educator Outreach Engine\n";
+echo "  MwalimuLink Verified Teacher Outreach Engine\n";
 echo "=======================================================\n";
 echo "Sender:      {$fromName} <{$fromAddress}>\n";
 echo "Reply-To:    {$replyToAddress}\n";
@@ -114,7 +114,7 @@ function clean_teacher_name($name)
  */
 function build_outreach_email_html($teacherName, $teacherEmail, $profileSnippet = '')
 {
-    $hasName = !empty($teacherName) && strtolower(trim($teacherName)) !== 'educator';
+    $hasName = !empty($teacherName) && strtolower(trim($teacherName)) !== 'teacher';
     $greeting = $hasName ? ('Dear Mwalimu ' . htmlspecialchars(extract_first_name($teacherName))) : 'Dear Mwalimu';
 
     $registerUrl = "https://www.mwalimu.info/register/teacher?email=" . urlencode($teacherEmail);
@@ -141,11 +141,11 @@ function build_outreach_email_html($teacherName, $teacherEmail, $profileSnippet 
             </p>
 
             <p>
-                I am reaching out from <strong>MwalimuLink</strong> (<a href="https://www.mwalimu.info" style="color: #0f766e; text-decoration: underline;">www.mwalimu.info</a>) — Kenya\'s dedicated educator platform connecting teachers directly with hiring administrators across public, private, and international schools.
+                I am reaching out from <strong>MwalimuLink</strong> (<a href="https://www.mwalimu.info" style="color: #0f766e; text-decoration: underline;">www.mwalimu.info</a>) — Kenya\'s dedicated teacher platform connecting teachers directly with hiring administrators across public, private, and international schools.
             </p>
 
             <p>
-                Whether you are an active teacher looking for your next placement, a BOM educator, or seeking a Teaching Practice (TP) attachment, MwalimuLink helps you get discovered:
+                Whether you are an active teacher looking for your next placement, a BOM teacher, or seeking a Teaching Practice (TP) attachment, MwalimuLink helps you get discovered:
             </p>
 
             <ul style="padding-left: 20px; margin: 12px 0; color: #334155; line-height: 1.6;">
@@ -160,7 +160,7 @@ function build_outreach_email_html($teacherName, $teacherEmail, $profileSnippet 
             </p>
 
             <p style="margin: 20px 0;">
-                👉 <a href="' . $registerUrl . '" style="color: #0f766e; font-weight: 700; text-decoration: underline; font-size: 15px;">Create Your Free Educator Profile Here</a>
+                👉 <a href="' . $registerUrl . '" style="color: #0f766e; font-weight: 700; text-decoration: underline; font-size: 15px;">Create Your Free Teacher Profile Here</a>
             </p>
 
             <p>
@@ -354,7 +354,7 @@ foreach ($rowsToProcess as $row) {
 
     // Find email in row columns
     $email = '';
-    $name = 'Educator';
+    $name = 'Teacher';
 
     if ($colMap['email'] !== null && !empty($row[$colMap['email']])) {
         $email = strtolower(trim($row[$colMap['email']]));
@@ -424,7 +424,7 @@ foreach ($toProcess as $index => $item) {
     $num = $index + 1;
     $email = $item['email'];
     $name = $item['name'];
-    $hasName = !empty($name) && strtolower(trim($name)) !== 'educator';
+    $hasName = !empty($name) && strtolower(trim($name)) !== 'teacher';
     $subject = $hasName
         ? "Mwalimu " . extract_first_name($name) . ", connect with hiring schools on MwalimuLink"
         : "Connect with verified schools hiring on MwalimuLink";

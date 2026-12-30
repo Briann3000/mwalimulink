@@ -163,12 +163,12 @@
       <img src="/mwalimu-link-logo-clean.png" alt="MwalimuLink"
         style="max-height: 38px; filter: brightness(1.2); margin-bottom: 0.8rem;">
       <p style="color: #94a3b8; font-size: 0.82rem; line-height: 1.6;">
-        Connecting qualified Kenyan educators with top public, private, and international schools nationwide.
+        Connecting qualified Kenyan teachers with top public, private, and international schools nationwide.
       </p>
     </div>
 
     <div class="footer-col">
-      <h4>Educator Hub</h4>
+      <h4>Teacher Hub</h4>
       <ul>
         <li><a href="/teacher/jobs"><i class="fa fa-briefcase"></i> Teaching Vacancies</a></li>
         <li><a href="/tp-hub"><i class="fa fa-graduation-cap"></i> TP & Internship Hub</a></li>
