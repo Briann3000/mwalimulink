@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $staff = R::dispense('schoolstaff');
                         $staff->school_id = $school->id;
                         $staff->teacher_id = $teacher->id;
-                        $staff->teacher_name = $teacher->name ?: 'Educator';
+                        $staff->teacher_name = $teacher->name ?: 'Teacher';
                         $staff->tsc_number = $teacher->tsc_number ?? '';
                         $staff->subjects = $teacher->teaching_subjects ?? '';
                         $staff->employment_type = $invite->employment_type ?: 'Permanent';
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- User is not logged in -->
             <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1.25rem; text-align: center; margin-bottom: 1.5rem;">
                 <p style="margin: 0 0 12px; font-size: 0.88rem; color: #1e40af;">
-                    <?= $existingTeacher ? "Please log in to your MwalimuLink teacher account to accept this invitation." : "Create your educator account to accept this appointment and activate your profile." ?>
+                    <?= $existingTeacher ? "Please log in to your MwalimuLink teacher account to accept this invitation." : "Create your teacher account to accept this appointment and activate your profile." ?>
                 </p>
                 <?php if ($existingTeacher): ?>
                     <a href="/login/teacher" style="background: #0f766e; color: white !important; font-weight: 700; font-size: 0.92rem; padding: 10px 22px; border-radius: 6px; text-decoration: none; display: inline-block;">

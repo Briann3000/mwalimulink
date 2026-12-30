@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_type'])) {
                 }
 
                 if ($isAlreadyStaff) {
-                    $error = "This educator is already listed on your active faculty roster.";
+                    $error = "This teacher is already listed on your active faculty roster.";
                 } else {
                     // Check if pending invitation already exists for this email
                     $pendingInvite = R::findOne('staffinvitation', 'school_id = ? AND email = ? AND status = ?', [$school_id, $recipientEmail, 'pending']);
@@ -140,7 +140,7 @@ $totalInvites = count($pendingInvites);
             <div>
                 <h2 style="margin: 0 0 4px; font-size: 1.4rem; color: #0f172a; font-weight: 800;">Employed Faculty & Teaching Staff</h2>
                 <p style="margin: 0; font-size: 0.85rem; color: #64748b;">
-                    Manage active educators, assign institutional roles, and invite new staff members to <?= h($school->name) ?>.
+                    Manage active teachers, assign institutional roles, and invite new staff members to <?= h($school->name) ?>.
                 </p>
             </div>
             <div>

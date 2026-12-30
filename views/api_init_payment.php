@@ -27,7 +27,7 @@ try {
         // Safe fallback
     }
 
-    $userName = $authUser['name'] ?: ($userObj->name ?? 'Educator');
+    $userName = $authUser['name'] ?: ($userObj->name ?? 'Teacher');
     $phoneInput = trim($_POST['phone'] ?? ($_GET['phone'] ?? ($userObj->phone_number ?? ($userObj->mobile ?? ''))));
     $normalizedPhone = normalize_kenyan_phone($phoneInput) ?: $phoneInput;
 
@@ -64,10 +64,10 @@ try {
 
     // Split user name into first and last
     $nameParts = explode(' ', trim($userName), 2);
-    $firstName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[0] ?? 'Educator');
+    $firstName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[0] ?? 'Teacher');
     $lastName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[1] ?? ($purpose === 'school_subscription' ? 'Subscription' : 'Access'));
     if (empty($firstName))
-        $firstName = 'Educator';
+        $firstName = 'Teacher';
     if (empty($lastName))
         $lastName = 'Pass';
 

@@ -1,5 +1,5 @@
 <?php
-// teacher_profile.php - Clean Educator Profile & CV
+// teacher_profile.php - Clean Teacher Profile & CV
 require_auth();
 
 $authUser = auth_user();
@@ -58,7 +58,7 @@ $isSchoolPro = $isSchool ? school_has_pro($authUser['user_id']) : true;
                             </a>
                             <a href="/teacher/cv-preview?id=<?= $teacher->id ?>" target="_blank"
                                 style="background: #f0fdfa; color: #0f766e !important; border: 1.5px solid #0f766e; font-size: 0.85rem; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                                <i class="fa fa-file-lines"></i> View Educator CV
+                                <i class="fa fa-file-lines"></i> View Teacher CV
                             </a>
                             <?php if (!empty($teacher->cv_file)): ?>
                                 <a href="/<?= h($teacher->cv_file) ?>" target="_blank"
@@ -107,7 +107,7 @@ $isSchoolPro = $isSchool ? school_has_pro($authUser['user_id']) : true;
                         <i class="fa fa-lock"></i>
                     </div>
                     <h3 style="margin: 0 0 0.5rem; color: #0f172a; font-size: 1.25rem; font-weight: 700;">
-                        Private Educator Profile
+                        Private Teacher Profile
                     </h3>
                     <p
                         style="margin: 0 0 1.5rem; font-size: 0.9rem; color: #64748b; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.5;">
@@ -140,13 +140,13 @@ $isSchoolPro = $isSchool ? school_has_pro($authUser['user_id']) : true;
                             <p style="margin: 0 0 8px; font-size: 0.88rem; color: #64748b;">
                                 <i class="fa fa-map-marker-alt" style="color: #0f766e;"></i>
                                 <?= h($teacher->county ?: 'Kenya') ?> &bull;
-                                <?= h($teacher->qualification ?: 'Educator') ?>
+                                <?= h($teacher->qualification ?: 'Teacher') ?>
                             </p>
                             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                                 <?php if (($teacher->verification_status ?? '') === 'verified'): ?>
                                     <span
                                         style="background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 4px; border: 1px solid #86efac; display: inline-flex; align-items: center; gap: 5px;">
-                                        <i class="fa fa-shield-check"></i> Verified Educator
+                                        <i class="fa fa-shield-check"></i> Verified Teacher
                                     </span>
                                 <?php elseif (!empty($teacher->good_conduct_doc)): ?>
                                     <span

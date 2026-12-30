@@ -113,7 +113,7 @@ if (!function_exists('msg_time_format')) {
                     <i class="fa fa-envelope" style="color: #0f766e;"></i> Direct Messages
                 </h1>
                 <p style="margin: 0; font-size: 0.78rem; color: #64748b;">
-                    Private, secure educator communications.
+                    Private, secure teacher communications.
                 </p>
             </div>
             <a href="/forum"
@@ -209,7 +209,7 @@ if (!function_exists('msg_time_format')) {
                         <div style="padding: 2.5rem 1.25rem; text-align: center; color: #64748b; font-size: 0.86rem;">
                             <i class="fa fa-envelope-open"
                                 style="font-size: 1.5rem; color: #cbd5e1; display: block; margin-bottom: 8px;"></i>
-                            No direct messages yet.<br>Click on any educator to start a private conversation.
+                            No direct messages yet.<br>Click on any teacher to start a private conversation.
                         </div>
                     <?php else: ?>
                         <?php foreach ($conversations as $c): ?>
@@ -470,7 +470,7 @@ if (!function_exists('msg_time_format')) {
                         </div>
                         <h3 style="margin: 0 0 4px; font-size: 1.15rem; color: #0f172a; font-weight: 700;">Select a
                             Conversation</h3>
-                        <p style="margin: 0; font-size: 0.85rem;">Choose an educator conversation on the left to read
+                        <p style="margin: 0; font-size: 0.85rem;">Choose a teacher conversation on the left to read
                             messages or reply.</p>
                     </div>
                 <?php endif; ?>

@@ -76,7 +76,7 @@ $recentSchools = R::find('school', 'ORDER BY id DESC LIMIT 5');
                 style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
 
                 <div class="metric-card" style="border-left: 4px solid #0f766e;">
-                    <div style="font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Educators</div>
+                    <div style="font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Teachers</div>
                     <div style="font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 4px 0;">
                         <?= number_format($teacherCount) ?>
                     </div>
@@ -245,7 +245,7 @@ $recentSchools = R::find('school', 'ORDER BY id DESC LIMIT 5');
                     </div>
 
                     <?php if (empty($recentTeachers)): ?>
-                        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">No educators registered yet.</p>
+                        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0;">No teachers registered yet.</p>
                     <?php else: ?>
                         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                             <?php foreach ($recentTeachers as $t): ?>
@@ -253,7 +253,7 @@ $recentSchools = R::find('school', 'ORDER BY id DESC LIMIT 5');
                                     style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
                                     <div>
                                         <div style="font-weight: 700; font-size: 0.88rem; color: #0f172a;">
-                                            <?= h($t->name ?: 'Educator #' . $t->id) ?></div>
+                                            <?= h($t->name ?: 'Teacher #' . $t->id) ?></div>
                                         <div style="font-size: 0.76rem; color: #64748b;"><?= h($t->email) ?> &bull;
                                             <?= h($t->county ?: 'Kenya') ?></div>
                                     </div>

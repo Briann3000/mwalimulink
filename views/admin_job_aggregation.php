@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 require_once __DIR__ . '/../services/JobAlertService.php';
                 $alertRes = JobAlertService::notifyMatchingTeachers($job);
                 log_admin_audit('job_aggregation', 'JOB_PUBLISHED', 'job', $jobId, $job->title, "Aggregated job '{$job->title}' approved and published live. Alerts sent: {$alertRes['alerts_dispatched']}");
-                $msg = "Vacancy '{$job->title}' is now live for teachers (notified {$alertRes['alerts_dispatched']} matching educators).";
+                $msg = "Vacancy '{$job->title}' is now live for teachers (notified {$alertRes['alerts_dispatched']} matching teachers).";
             }
         } elseif ($action === 'reject_job' && $jobId > 0) {
             $job = R::load('job', $jobId);

@@ -5,7 +5,7 @@
       <div class="legal-hero-badge"><i class="fa-solid fa-file-contract"></i> User Agreement & Institutional Terms</div>
       <h1 class="legal-hero-title">Terms of Service</h1>
       <p class="legal-hero-subtitle">
-        The terms, conditions, and operational standards governing educator accounts, institutional subscriptions, job postings, and practicum placements on MwalimuLink.
+        The terms, conditions, and operational standards governing teacher accounts, institutional subscriptions, job postings, and practicum placements on MwalimuLink.
       </p>
       <div class="legal-meta">
         <span><i class="fa-regular fa-calendar-check"></i> Effective Date: January 1, 2026</span>
@@ -19,7 +19,7 @@
     <div class="legal-highlights-grid">
       <div class="highlight-card">
         <div class="hl-icon" style="background: #ccfbf1; color: #0f766e;"><i class="fa-solid fa-graduation-cap"></i></div>
-        <h4>Educator Rights</h4>
+        <h4>Teacher Rights</h4>
         <p>Teachers register free, retain intellectual property over CVs and submitted papers, and can delete profiles at any time.</p>
       </div>
       <div class="highlight-card">
@@ -89,7 +89,7 @@
             <li><strong>Teacher Professional Network:</strong> Free digital profile creation, TSC registration verification, and nationwide vacancy discovery.</li>
             <li><strong>School Staffing Infrastructure:</strong> Candidate search tools, applicant management, and vacancy broadcast services for accredited public, private, and international schools.</li>
             <li><strong>Teaching Practice (TP) Hub:</strong> Student teacher practicum matching and mentor evaluation tools.</li>
-            <li><strong>Educator Publications Hub:</strong> A collaborative repository for educational research papers, curriculum innovations, and pedagogical guides.</li>
+            <li><strong>Teacher Publications Hub:</strong> A collaborative repository for educational research papers, curriculum innovations, and pedagogical guides.</li>
           </ul>
         </section>
 
@@ -152,7 +152,7 @@
             <h3>Publications & Intellectual Property Rights</h3>
           </div>
           <p>
-            Educators and scholars submitting pedagogical articles or PDF research papers to the Publications Hub retain full copyright over their work. By publishing on MwalimuLink, you grant Schools Net Kenya a non-exclusive license to index, display, and syndicate the publication for educational advancement.
+            Teachers and scholars submitting pedagogical articles or PDF research papers to the Publications Hub retain full copyright over their work. By publishing on MwalimuLink, you grant Schools Net Kenya a non-exclusive license to index, display, and syndicate the publication for educational advancement.
           </p>
           <p>
             The software, layout, database design, logos, and graphics of MwalimuLink are proprietary to Schools Net Kenya and protected under Kenyan and international copyright laws.
@@ -165,7 +165,7 @@
             <h3>Limitation of Liability</h3>
           </div>
           <p>
-            MwalimuLink acts as an intermediary communication platform connecting educators and institutions. To the maximum extent permitted by Kenyan law, Schools Net Kenya shall not be liable for direct, indirect, incidental, or consequential damages resulting from contractual disputes between schools and teachers, school hiring decisions, or independent overseas placement arrangements.
+            MwalimuLink acts as an intermediary communication platform connecting teachers and institutions. To the maximum extent permitted by Kenyan law, Schools Net Kenya shall not be liable for direct, indirect, incidental, or consequential damages resulting from contractual disputes between schools and teachers, school hiring decisions, or independent overseas placement arrangements.
           </p>
         </section>
 

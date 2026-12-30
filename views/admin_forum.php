@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [
                     'name' => 'General Chat',
                     'slug' => 'general-chat',
-                    'description' => 'General educator discussions, daily advice, wellness, and community networking.',
+                    'description' => 'General teacher discussions, daily advice, wellness, and community networking.',
                     'icon' => 'fa-comments',
                     'sort_order' => 1
                 ],
@@ -315,7 +315,7 @@ $recentThreads = R::findAll('forumthread', 'ORDER BY created_at DESC LIMIT 50');
                         <i class="fa fa-shield-halved" style="color: #0f766e;"></i> Forum Moderation & Management
                     </h2>
                     <p style="margin: 0; font-size: 0.84rem; color: #64748b;">
-                        Review community reports, manage discussions, and maintain safe educator communication.
+                        Review community reports, manage discussions, and maintain safe teacher communication.
                     </p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">

@@ -5,7 +5,7 @@
         </span>
         <h1 style="color: #0f172a; font-size: 1.85rem; font-weight: 800; margin: 0 0 8px;">MwalimuLink News & Announcements</h1>
         <p style="color: #64748b; font-size: 0.95rem; margin: 0 auto; max-width: 520px;">
-            Stay informed on new features, educator verification policies, school partnerships, and platform improvements across Kenya.
+            Stay informed on new features, teacher verification policies, school partnerships, and platform improvements across Kenya.
         </p>
     </div>
 

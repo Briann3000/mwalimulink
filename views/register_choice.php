@@ -33,7 +33,7 @@ $redirectParam = !empty($redirect) ? '?redirect=' . urlencode($redirect) : '';
             <i class="fa fa-user-plus"></i>
         </div>
         <h2 style="margin: 0 0 8px; font-size: 1.6rem; color: #0f172a; font-weight: 800;">Join MwalimuLink</h2>
-        <p style="margin: 0; font-size: 0.95rem; color: #64748b;">Select how you want to use Kenya's premier educator
+        <p style="margin: 0; font-size: 0.95rem; color: #64748b;">Select how you want to use Kenya's premier teacher
             and school recruitment network.</p>
     </div>
 
@@ -50,7 +50,7 @@ $redirectParam = !empty($redirect) ? '?redirect=' . urlencode($redirect) : '';
                         <i class="fa fa-graduation-cap"></i>
                     </div>
                     <div>
-                        <h3 style="margin: 0; font-size: 1.2rem; color: #0f172a;">I am an Educator</h3>
+                        <h3 style="margin: 0; font-size: 1.2rem; color: #0f172a;">I am a Teacher</h3>
                         <span style="font-size: 0.8rem; color: #64748b;">Teacher, Tutor, or Student Intern</span>
                     </div>
                 </div>
@@ -71,7 +71,7 @@ $redirectParam = !empty($redirect) ? '?redirect=' . urlencode($redirect) : '';
 
             <a href="/register/teacher<?= $redirectParam ?>" class="btn-primary"
                 style="width: 100%; height: 46px; font-size: 0.95rem; font-weight: 700; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">
-                Create Educator Profile →
+                Create Teacher Profile →
             </a>
         </div>
 

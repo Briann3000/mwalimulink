@@ -2,7 +2,7 @@
   <!-- Hero Section with Search -->
   <section class="faq-hero">
     <div class="faq-container">
-      <div class="faq-hero-badge"><i class="fa-solid fa-circle-question"></i> Educator & Institutional Knowledge Base
+      <div class="faq-hero-badge"><i class="fa-solid fa-circle-question"></i> Teacher & Institutional Knowledge Base
       </div>
       <h1 class="faq-hero-title">Frequently Asked Questions</h1>
       <p class="faq-hero-subtitle">
@@ -71,7 +71,7 @@
           <i class="fa-solid fa-chevron-down faq-chevron"></i>
         </button>
         <div class="faq-answer">
-          <p>Yes. Registration is 100% free for all teachers and educators. Once registered, you can build your digital
+          <p>Yes. Registration is 100% free for all teachers and teachers. Once registered, you can build your digital
             resume, showcase your TSC registration, list your subject specializations, and explore job vacancies across
             Kenya.</p>
         </div>
@@ -84,7 +84,7 @@
           <i class="fa-solid fa-chevron-down faq-chevron"></i>
         </button>
         <div class="faq-answer">
-          <p>Yes. Log in to your educator account and navigate to <strong>Edit Profile</strong>. You can update your
+          <p>Yes. Log in to your teacher account and navigate to <strong>Edit Profile</strong>. You can update your
             academic qualifications, teaching subjects, years of experience, preferred counties, and upload new
             certifications at any time.</p>
         </div>
@@ -202,7 +202,7 @@
         <div class="faq-answer">
           <p>Visit our dedicated <a href="/faqs-overseas" style="color: #0f766e; font-weight: 700;">Teaching Overseas
               FAQ</a> and the International Schools directory. MwalimuLink partners with vetted global placement
-            agencies to connect Kenyan educators with positions in the Middle East, Asia, and the UK.</p>
+            agencies to connect Kenyan teachers with positions in the Middle East, Asia, and the UK.</p>
         </div>
       </div>
 

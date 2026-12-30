@@ -1,5 +1,5 @@
 <?php
-// views/teacher_cv_builder.php - Professional Educator CV Builder & Polisher
+// views/teacher_cv_builder.php - Professional Teacher CV Builder & Polisher
 require_auth();
 
 $authUser = auth_user();
@@ -11,7 +11,7 @@ if (($authUser['role'] ?? '') !== 'teacher') {
 $teacherId = $authUser['user_id'];
 $teacher = R::load('teacher', $teacherId);
 if (!$teacher->id) {
-    echo "<div class='container' style='padding: 2rem;'><div style='background: #fee2e2; padding: 1.5rem; border-radius: 8px; color: #991b1b;'>Educator account not found.</div></div>";
+    echo "<div class='container' style='padding: 2rem;'><div style='background: #fee2e2; padding: 1.5rem; border-radius: 8px; color: #991b1b;'>Teacher account not found.</div></div>";
     exit();
 }
 
@@ -620,7 +620,7 @@ $referees = $cvData['referees'] ?? [];
                         <i class="fa fa-arrow-left"></i> Back to Dashboard
                     </a>
                     <h1 style="margin: 0; font-size: 1.35rem; color: #0f172a; font-weight: 800; display: flex; align-items: center; gap: 10px; line-height: 1.2;">
-                        <i class="fa fa-file-lines" style="color: #0f766e;"></i> Educator CV Builder & Polisher
+                        <i class="fa fa-file-lines" style="color: #0f766e;"></i> Teacher CV Builder & Polisher
                     </h1>
                     <p style="margin: 3px 0 0; font-size: 0.82rem; color: #64748b;">
                         Create, polish, and export a clean, TSC & BOM-compliant academic curriculum vitae.

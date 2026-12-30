@@ -192,7 +192,7 @@ $officialWebsiteUrl = !empty($school->website) ? $school->website : ('https://ww
                     </h4>
                     <p style="margin: 0; font-size: 0.84rem; color: #64748b; line-height: 1.4;">
                         Claim this official profile to manage Teaching Practice (TP) student teacher intakes, receive
-                        educator applications directly, and post teaching vacancies to vetted TSC-registered teachers.
+                        teacher applications directly, and post teaching vacancies to vetted TSC-registered teachers.
                     </p>
                 </div>
                 <a href="/register/school?claim_school=<?= urlencode($school->name) ?>" rel="nofollow"

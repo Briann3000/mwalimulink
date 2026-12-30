@@ -42,7 +42,7 @@ try {
         $formatted = [];
         foreach ($threads as $t) {
             $isMine = ((int) $t->user_id === (int) $authUser['user_id'] && $t->user_role === $authUser['role']);
-            $displayName = $t->author_alias ?: ($t->author_name ?: 'Educator');
+            $displayName = $t->author_alias ?: ($t->author_name ?: 'Teacher');
             $initial = strtoupper(substr($displayName, 0, 1));
 
             $ts = strtotime($t->created_at);

@@ -21,7 +21,7 @@ if ($userRole === 'teacher') {
     $userObj = R::load('school', $userId);
 }
 
-$userName = $authUser['name'] ?: ($userObj->name ?? 'Educator');
+$userName = $authUser['name'] ?: ($userObj->name ?? 'Teacher');
 $userPhone = $userObj->phone_number ?? ($userObj->mobile ?? '');
 
 // Check if access is already active
@@ -61,10 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $apiRef = "MWALIMU_DIR_" . $userRole . "_" . $userId . "_" . time() . "_" . $randomHex;
 
         $nameParts = explode(' ', trim($userName), 2);
-        $firstName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[0] ?? 'Educator');
+        $firstName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[0] ?? 'Teacher');
         $lastName = preg_replace('/[^a-zA-Z0-9]/', '', $nameParts[1] ?? 'Access');
         if (empty($firstName))
-            $firstName = 'Educator';
+            $firstName = 'Teacher';
         if (empty($lastName))
             $lastName = 'Pass';
 

@@ -9,11 +9,11 @@
       <div class="legal-hero-badge"><i class="fa-solid fa-shield-halved"></i> Data Protection & Privacy Standard</div>
       <h1 class="legal-hero-title">Privacy Policy</h1>
       <p class="legal-hero-subtitle">
-        How MwalimuLink collects, protects, processes, and safeguards educator, student teacher, and institutional data in accordance with the Kenya Data Protection Act 2019.
+        How MwalimuLink collects, protects, processes, and safeguards teacher, student teacher, and institutional data in accordance with the Kenya Data Protection Act 2019.
       </p>
       <div class="legal-meta">
         <span><i class="fa-regular fa-calendar-check"></i> Effective Date: January 1, 2026</span>
-        <span><i class="fa-solid fa-arrows-rotate"></i> Last Updated: March 2026</span>
+        <span><i class="fa-solid fa-arrows-rotate"></i> Last Updated: December 2026</span>
       </div>
     </div>
   </section>
@@ -39,7 +39,7 @@
       <div class="highlight-card">
         <div class="hl-icon" style="background: #f1f5f9; color: #475569;"><i class="fa-solid fa-handshake-slash"></i></div>
         <h4>Zero Data Resale</h4>
-        <p>MwalimuLink never sells or rents educator or institutional personal data to third-party ad brokers.</p>
+        <p>MwalimuLink never sells or rents teacher or institutional personal data to third-party ad brokers.</p>
       </div>
     </div>
 
@@ -75,7 +75,7 @@
             <h3>Introduction & Scope</h3>
           </div>
           <p>
-            MwalimuLink (accessible at <a href="https://www.mwalimu.info" style="color: #0f766e; font-weight: 700;">www.mwalimu.info</a>) is operated by Schools Net Kenya, a registered educational consultancy entity in Nairobi, Kenya. We are committed to upholding the highest standards of data confidentiality, integrity, and privacy for all platform users — including teachers, student teachers, school administrators, and academic researchers.
+            MwalimuLink (accessible at <a href="https://mwalimu.info" style="color: #0f766e; font-weight: 700;">mwalimu.info</a>) is operated by Schools Net Kenya, a registered educational consultancy entity in Nairobi, Kenya. We are committed to upholding the highest standards of data confidentiality, integrity, and privacy for all platform users — including teachers, student teachers, school administrators, and academic researchers.
           </p>
           <p>
             This Privacy Policy governs your use of our digital platforms, portals, mobile interfaces, and recruitment tools. By registering an account or accessing MwalimuLink, you acknowledge and agree to the practices outlined herein.
@@ -87,9 +87,9 @@
             <span class="sec-num">02</span>
             <h3>Information We Collect</h3>
           </div>
-          <p>To deliver accurate matchmaking between educators and educational institutions, we collect the following categories of data:</p>
+          <p>To deliver accurate matchmaking between teachers and educational institutions, we collect the following categories of data:</p>
           <ul class="legal-list">
-            <li><strong>Teacher & Student Educator Information:</strong> Full name, national identity number, TSC registration number, email address, telephone contact, academic transcripts, degree/diploma certificates, teaching subjects, curriculum experience (CBC, 8-4-4, Cambridge, IB), and curriculum vitae (CV).</li>
+            <li><strong>Teacher & Student Teacher Information:</strong> Full name, national identity number, TSC registration number, email address, telephone contact, academic transcripts, degree/diploma certificates, teaching subjects, curriculum experience (CBC, 8-4-4, Cambridge, IB), and curriculum vitae (CV).</li>
             <li><strong>Institutional Information:</strong> School name, Ministry of Education / KNEC center code, county, postal address, principal/administrator contact details, and institutional billing records.</li>
             <li><strong>Practicum & Academic Research Data:</strong> University/college affiliation, Teaching Practice (TP) requests, and submitted publication abstracts or full-text PDF documents.</li>
             <li><strong>Technical & Log Data:</strong> IP address, device operating system, browser type, pages viewed, and session timestamps to prevent unauthorized access.</li>
@@ -158,11 +158,18 @@
         <section id="sec-7" class="legal-section-card">
           <div class="sec-header">
             <span class="sec-num">07</span>
-            <h3>Cookies & Session Management</h3>
+            <h3>Cookies, Session Management &amp; Advertising</h3>
           </div>
           <p>
             MwalimuLink uses essential session cookies to authenticate logins, maintain your active portal state, and remember your display preferences. You can adjust your browser settings to decline non-essential cookies, though certain portal features may require authentication cookies to function.
           </p>
+          <p>
+            To keep our public school directories, teaching vacancies, and curriculum resources freely accessible, public pages on MwalimuLink may display advertisements served by third-party vendors, including <strong>Google AdSense</strong>. Google and its partners use cookies to serve ads based on your prior visits to MwalimuLink or other websites across the internet.
+          </p>
+          <ul class="legal-list">
+            <li><strong>Personalized Advertising Opt-Out:</strong> You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 700;">Google Ad Settings</a>, or learn how Google uses information from partner sites at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 700;">Google Privacy &amp; Terms</a>.</li>
+            <li><strong>Portal Privacy Guarantee:</strong> Third-party advertising scripts are strictly limited to public content pages and are never loaded inside private teacher dashboards, school portals, checkout flows, or account settings. Your CV, TSC number, and private application records are never shared with advertising networks.</li>
+          </ul>
         </section>
 
         <section id="sec-8" class="legal-section-card">
@@ -176,7 +183,7 @@
           <div class="legal-contact-box">
             <p><strong>Schools Net Kenya / MwalimuLink Legal Desk</strong></p>
             <p>Email: <a href="mailto:infomwalimulink@gmail.com" style="color: #0f766e; font-weight: 700;">infomwalimulink@gmail.com</a></p>
-            <p>Support Portal: <a href="/contacts" style="color: #0f766e; font-weight: 700;">www.mwalimu.info/contacts</a></p>
+            <p>Support Portal: <a href="/contacts" style="color: #0f766e; font-weight: 700;">mwalimu.info/contacts</a></p>
             <p>Location: Nairobi, Kenya</p>
           </div>
         </section>

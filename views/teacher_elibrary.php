@@ -195,7 +195,7 @@ $subjects = ['Integrated Science', 'Mathematics', 'English', 'Kiswahili', 'Socia
           My Shared Teaching Materials
         </h1>
         <p style="color: #64748b; font-size: 0.92rem; margin: 0;">
-          Share your schemes of work, lesson notes, and revision exams with fellow educators. Earn <strong>3 Free Download Unlocks</strong> for every approved resource!
+          Share your schemes of work, lesson notes, and revision exams with fellow teachers. Earn <strong>3 Free Download Unlocks</strong> for every approved resource!
         </p>
       </div>
 
@@ -230,7 +230,7 @@ $subjects = ['Integrated Science', 'Mathematics', 'English', 'Kiswahili', 'Socia
         <div class="elib-stat-card" style="border-left: 4px solid #0369a1;">
           <div style="font-size: 0.78rem; font-weight: 800; color: #0369a1; text-transform: uppercase;">Total Downloads Received</div>
           <div style="font-size: 1.75rem; font-weight: 900; color: #0f172a; margin: 4px 0;"><?= $totalDownloads ?></div>
-          <div style="font-size: 0.75rem; color: #64748b;">Educators helped</div>
+          <div style="font-size: 0.75rem; color: #64748b;">Teachers helped</div>
         </div>
       </div>
 

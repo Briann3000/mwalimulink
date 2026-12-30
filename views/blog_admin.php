@@ -1,5 +1,5 @@
 <?php
-// views/blog_admin.php - Unified Admin Educator Publications & Research Hub Management
+// views/blog_admin.php - Unified Admin Teacher Publications & Research Hub Management
 require_auth('admin');
 
 $authUser = auth_user();
@@ -124,7 +124,7 @@ $totalPubsCount = R::count('publications');
                         <i class="fa fa-arrow-left"></i> Back to Dashboard
                     </a>
                     <h2 style="margin: 0; color: #0f172a; display: flex; align-items: center; gap: 10px;">
-                        <i class="fa fa-book-open" style="color: #0f766e;"></i> Educator Publications & Research Hub
+                        <i class="fa fa-book-open" style="color: #0f766e;"></i> Teacher Publications & Research Hub
                     </h2>
                 </div>
                 <div>
@@ -191,7 +191,7 @@ $totalPubsCount = R::count('publications');
                             <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">
                                 Author Title / Designation
                             </label>
-                            <input type="text" name="author_role" value="<?= h($currentPub->author_role ?? 'Senior Curriculum Specialist') ?>" placeholder="e.g. Head of Science / TSC Educator" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box;">
+                            <input type="text" name="author_role" value="<?= h($currentPub->author_role ?? 'Senior Curriculum Specialist') ?>" placeholder="e.g. Head of Science / TSC Teacher" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box;">
                         </div>
                     </div>
 
@@ -232,7 +232,7 @@ $totalPubsCount = R::count('publications');
                     <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 1rem; flex-wrap: wrap; gap: 12px;">
                         <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #334155; cursor: pointer;">
                             <input type="checkbox" name="is_published" value="1" <?= (!$currentPub || $currentPub->is_published) ? 'checked' : '' ?> style="width: 17px; height: 17px;">
-                            <span><strong>Publish Live</strong> (make visible on the Educator Publications Hub)</span>
+                            <span><strong>Publish Live</strong> (make visible on the Teacher Publications Hub)</span>
                         </label>
 
                         <button type="submit" style="background: #0f766e; color: white !important; padding: 9px 22px; border: none; border-radius: 6px; font-size: 0.92rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
@@ -288,7 +288,7 @@ $totalPubsCount = R::count('publications');
                                         </td>
                                         <td style="padding: 12px 14px;">
                                             <div style="font-size: 0.82rem; color: #334155; font-weight: 600;">
-                                                <?= h($pub->author ?: 'Educator') ?>
+                                                <?= h($pub->author ?: 'Teacher') ?>
                                             </div>
                                             <div style="font-size: 0.74rem; color: #64748b;">
                                                 <?= h($pub->author_role ?: 'Author') ?>

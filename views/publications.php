@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
   $title = trim($_POST['title'] ?? '');
   $category = trim($_POST['category'] ?? 'CBC Pedagogical Research');
   $author = trim($_POST['author'] ?? '');
-  $authorRole = trim($_POST['author_role'] ?? 'Educator');
+  $authorRole = trim($_POST['author_role'] ?? 'Teacher');
   $summary = trim($_POST['summary'] ?? '');
   $content = trim($_POST['content'] ?? '');
   $pdfUrl = trim($_POST['pdf_url'] ?? '');
@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $pub = R::dispense('publications');
     $pub->title = $title;
     $pub->category = $category;
-    $pub->author = $author ?: ($authUser['name'] ?? 'Guest Educator');
-    $pub->author_role = $authorRole ?: 'Senior Educator';
+    $pub->author = $author ?: ($authUser['name'] ?? 'Guest Teacher');
+    $pub->author_role = $authorRole ?: 'Senior Teacher';
     $pub->teacher_id = $authUser['id'] ?? null;
     $pub->summary = $summary;
     $pub->content = $content ?: $summary;
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 
     R::store($pub);
-    $actionSuccess = "Publication submitted successfully! It is now published in the Educator Publications Hub.";
+    $actionSuccess = "Publication submitted successfully! It is now published in the Teacher Publications Hub.";
   }
 }
 
@@ -86,7 +86,7 @@ if ($count === 0) {
       'author' => 'Nabwire Violet Opata, Gaudience Obondo & Sella Terrie Kisaka',
       'author_role' => 'Department of Curriculum, Instruction & Educational Media, Moi University',
       'summary' => 'A critical academic study investigating instructional methodologies in Kenyan teacher preparation institutions. Explores the shift from test-score-centric training to 21st-century competencies, educational technology, character formation, and collaborative pedagogy.',
-      'content' => "This paper examines teacher preparation practices in Kenya relative to 21st-century pedagogical demands, framing teacher training as a moral obligation to future generations of learners.\n\nCore Insights:\n1. Holistic Teacher Education: Teacher preparation must transcend cognitive transmission to cultivate character, critical thinking, creativity, and digital adaptability.\n2. 21st Century Classroom Demands: Educators must transition from instructors to facilitators of cooperative and inquiry-based learning environments.\n3. Policy Imperatives: Teacher training colleges and universities must integrate practical ICT tools, micro-teaching simulations, and reflective practice into core teacher education curricula.",
+      'content' => "This paper examines teacher preparation practices in Kenya relative to 21st-century pedagogical demands, framing teacher training as a moral obligation to future generations of learners.\n\nCore Insights:\n1. Holistic Teacher Education: Teacher preparation must transcend cognitive transmission to cultivate character, critical thinking, creativity, and digital adaptability.\n2. 21st Century Classroom Demands: Teachers must transition from instructors to facilitators of cooperative and inquiry-based learning environments.\n3. Policy Imperatives: Teacher training colleges and universities must integrate practical ICT tools, micro-teaching simulations, and reflective practice into core teacher education curricula.",
       'pdf_url' => '/uploads/publications/teacher_preparation_kenya_21st_century.pdf',
       'references' => "Fullan, M. (2007). The New Meaning of Educational Change. New York: Teachers College Press.\nDarling-Hammond, L. (2006). Constructing 21st-Century Teacher Education. Journal of Teacher Education, 57(3), 300–314.\nRepublic of Kenya. (2012). A Policy Framework for Education and Training on Reforming Education and Training in Kenya (Sessional Paper No. 14). Nairobi: Government Printer.\nPartnership for 21st Century Skills. (2009). P21 Framework Definitions. Washington, DC: Partnership for 21st Century Skills.",
       'created_at' => date('Y-m-d H:i:s', strtotime('-12 days')),
@@ -144,9 +144,9 @@ $publications = R::findAll('publications', 'ORDER BY created_at DESC');
   <!-- Hero Section -->
   <section class="pub-hero">
     <div class="pub-container">
-      <div class="pub-hero-badge"><i class="fa-solid fa-book-open-reader"></i> Educator Research & Thought Leadership
+      <div class="pub-hero-badge"><i class="fa-solid fa-book-open-reader"></i> Teacher Research & Thought Leadership
       </div>
-      <h1 class="pub-hero-title">Educator Publications Hub</h1>
+      <h1 class="pub-hero-title">Teacher Publications Hub</h1>
       <p class="pub-hero-subtitle">
         Publish, showcase, and discover empirical classroom findings, CBC pedagogical innovations, and academic papers
         authored directly by Kenya's teaching community.
@@ -281,7 +281,7 @@ $publications = R::findAll('publications', 'ORDER BY created_at DESC');
           <div class="modal-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
           <div>
             <h3>Submit Research Paper or Article</h3>
-            <p>Share your empirical findings, lesson adaptations, or academic publications with Kenyan educators.</p>
+            <p>Share your empirical findings, lesson adaptations, or academic publications with Kenyan teachers.</p>
           </div>
         </div>
         <button type="button" class="btn-close-modal" onclick="closePubModal()"><i

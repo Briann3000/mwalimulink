@@ -229,7 +229,7 @@ $subjects = ['Integrated Science', 'Mathematics', 'English', 'Kiswahili', 'Socia
         <div class="elib-stat-card" style="border-left: 4px solid #15803d;">
           <div style="font-size: 0.78rem; font-weight: 800; color: #15803d; text-transform: uppercase;">Total Downloads</div>
           <div style="font-size: 1.75rem; font-weight: 900; color: #0f172a; margin: 4px 0;"><?= $totalDownloads ?></div>
-          <div style="font-size: 0.75rem; color: #64748b;">Learners and educators reached</div>
+          <div style="font-size: 0.75rem; color: #64748b;">Learners and teachers reached</div>
         </div>
       </div>
 

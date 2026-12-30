@@ -2,7 +2,7 @@
   <!-- Hero Section -->
   <section class="overseas-hero">
     <div class="overseas-container">
-      <div class="overseas-hero-badge"><i class="fa-solid fa-globe"></i> Global Educator Placement Program</div>
+      <div class="overseas-hero-badge"><i class="fa-solid fa-globe"></i> Global Teacher Placement Program</div>
       <h1 class="overseas-hero-title">Teaching Overseas FAQ & Placement Guide</h1>
       <p class="overseas-hero-subtitle">
         Everything you need to know about qualifying for international schools, visa sponsorship, remuneration packages,
@@ -39,7 +39,7 @@
       <div class="dest-card">
         <div class="dest-icon" style="background: #dcfce7; color: #16a34a;"><i class="fa-solid fa-earth-asia"></i></div>
         <h4>Asia & Far East</h4>
-        <p>China, Vietnam, Thailand & Japan. High demand for IB / Cambridge educators and ESL specialists.</p>
+        <p>China, Vietnam, Thailand & Japan. High demand for IB / Cambridge teachers and ESL specialists.</p>
       </div>
       <div class="dest-card">
         <div class="dest-icon" style="background: #ccfbf1; color: #0f766e;"><i class="fa-solid fa-laptop-code"></i>
@@ -141,7 +141,7 @@
       <div class="faq-item" data-category="eligibility">
         <button class="faq-trigger" onclick="toggleFaq(this)">
           <span class="faq-badge badge-teacher">Eligibility</span>
-          <span class="faq-question">4. Which countries and regions offer opportunities for Kenyan educators?</span>
+          <span class="faq-question">4. Which countries and regions offer opportunities for Kenyan teachers?</span>
           <i class="fa-solid fa-chevron-down faq-chevron"></i>
         </button>
         <div class="faq-answer">
@@ -159,7 +159,7 @@
         </button>
         <div class="faq-answer">
           <p>Classroom Teachers, STEM Specialists (Mathematics, Physics, Chemistry, Biology), ICT & Computer Science
-            Educators, English/Literature Instructors, Special Needs & Inclusive Education Specialists, and Curriculum /
+            Teachers, English/Literature Instructors, Special Needs & Inclusive Education Specialists, and Curriculum /
             Department Heads.</p>
         </div>
       </div>
@@ -310,7 +310,7 @@
       <div class="faq-item" data-category="application">
         <button class="faq-trigger" onclick="toggleFaq(this)">
           <span class="faq-badge badge-sec">Security</span>
-          <span class="faq-question">16. How does MwalimuLink safeguard educator data in international
+          <span class="faq-question">16. How does MwalimuLink safeguard teacher data in international
             transmissions?</span>
           <i class="fa-solid fa-chevron-down faq-chevron"></i>
         </button>
@@ -348,7 +348,7 @@
       <div class="banner-actions">
         <a href="/schools/international" class="btn-ask-support"><i class="fa-solid fa-search"></i> Browse International
           Schools</a>
-        <a href="/faqs" class="btn-overseas-faq"><i class="fa-solid fa-question-circle"></i> General Educator FAQs</a>
+        <a href="/faqs" class="btn-overseas-faq"><i class="fa-solid fa-question-circle"></i> General Teacher FAQs</a>
       </div>
     </div>
   </div>

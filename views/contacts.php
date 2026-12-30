@@ -145,7 +145,7 @@ if (array_key_exists('email', $_POST)) {
   <!-- Hero Section -->
   <section class="contact-hero">
     <div class="contact-container">
-      <div class="contact-hero-badge"><i class="fa-solid fa-headset"></i> Dedicated Educator & Institutional Support</div>
+      <div class="contact-hero-badge"><i class="fa-solid fa-headset"></i> Dedicated Teacher & Institutional Support</div>
       <h1 class="contact-hero-title">We're Here to Help You Succeed</h1>
       <p class="contact-hero-subtitle">
         Have questions about teacher registration, school subscriptions, international placement, or academic publications? Connect with our dedicated support team.
@@ -197,7 +197,7 @@ if (array_key_exists('email', $_POST)) {
                 <option value="School Subscription & Hiring">School Subscription & Recruitment</option>
                 <option value="Teaching Overseas / International Placement">Teaching Overseas & International Placement</option>
                 <option value="Teaching Practice (TP) Hub">Teaching Practice (TP) Hub Inquiries</option>
-                <option value="Academic Publications Submission">Educator Publications & Research Papers</option>
+                <option value="Academic Publications Submission">Teacher Publications & Research Papers</option>
                 <option value="Technical Support & Account Recovery">Technical Support / Account Access</option>
                 <option value="General Inquiries">Other / General Inquiries</option>
               </select>
@@ -268,7 +268,7 @@ if (array_key_exists('email', $_POST)) {
                 <i class="fa-solid fa-chevron-down"></i>
               </button>
               <div class="quick-acc-content">
-                <p>Yes! Any registered educator can publish classroom research, CBC teaching guides, or academic papers for free in the Publications Hub.</p>
+                <p>Yes! Any registered teacher can publish classroom research, CBC teaching guides, or academic papers for free in the Publications Hub.</p>
               </div>
             </div>
 
@@ -288,7 +288,7 @@ if (array_key_exists('email', $_POST)) {
             <div>
               <strong>Need More In-Depth FAQs?</strong>
               <p>Explore our comprehensive question bank covering local & overseas teaching.</p>
-              <a href="/faqs" class="link-faq-hub">Visit Educator FAQ Hub <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="/faqs" class="link-faq-hub">Visit Teacher FAQ Hub <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
