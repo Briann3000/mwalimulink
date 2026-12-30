@@ -374,17 +374,44 @@ function kenyan_school_categories()
 
 function normalize_kenyan_phone($phone)
 {
-    $cleaned = preg_replace('/[^0-9]/', '', $phone);
-    if (str_starts_with($cleaned, '0') && (strlen($cleaned) === 10)) {
+    $cleaned = preg_replace('/[^0-9]/', '', (string) $phone);
+    if (strlen($cleaned) === 10 && (str_starts_with($cleaned, '07') || str_starts_with($cleaned, '01'))) {
         return '254' . substr($cleaned, 1);
     }
-    if (str_starts_with($cleaned, '254') && (strlen($cleaned) === 12)) {
+    if (strlen($cleaned) === 12 && (str_starts_with($cleaned, '2547') || str_starts_with($cleaned, '2541'))) {
         return $cleaned;
     }
     if (strlen($cleaned) === 9 && (str_starts_with($cleaned, '7') || str_starts_with($cleaned, '1'))) {
         return '254' . $cleaned;
     }
-    return null; // Invalid format
+    return null; // Invalid Kenyan mobile format
+}
+
+function find_teacher_by_phone($phone, $excludeTeacherId = null)
+{
+    $normalized = normalize_kenyan_phone($phone);
+    if (!$normalized) {
+        return null;
+    }
+    $local = '0' . substr($normalized, 3); // e.g. 0712345678
+    $plus = '+' . $normalized;             // e.g. +254712345678
+    $short = substr($normalized, 3);       // e.g. 712345678
+
+    $sql = '(mobile IN (?, ?, ?, ?) OR phone_number IN (?, ?, ?, ?))';
+    $params = [$normalized, $local, $plus, $short, $normalized, $local, $plus, $short];
+
+    if ($excludeTeacherId) {
+        $sql .= ' AND id != ?';
+        $params[] = intval($excludeTeacherId);
+    }
+
+    return R::findOne('teacher', $sql, $params);
+}
+
+function support_whatsapp_number()
+{
+    $raw = env('SUPPORT_WHATSAPP_NUMBER', '254752987578');
+    return normalize_kenyan_phone($raw) ?: preg_replace('/[^0-9]/', '', $raw);
 }
 
 function validate_tsc_number($tsc)
@@ -562,7 +589,7 @@ function send_system_email($toEmail, $toName, $subject, $htmlBody, $replyToEmail
         $mail->Port = intval(env('SMTP_PORT', 587));
 
         $mail->setFrom($fromAddress, $fromName);
-        $mail->addAddress($toEmail, $toName ?: 'Educator/School');
+        $mail->addAddress($toEmail, $toName ?: 'Teacher/School');
 
         if ($replyToEmail) {
             $mail->addReplyTo($replyToEmail, $replyToName ?: $replyToEmail);
@@ -632,20 +659,20 @@ function send_verification_status_email($teacher, $status, $notes = '')
     $appUrl = env('APP_URL', 'http://localhost:8000');
     $profileUrl = rtrim($appUrl, '/') . '/teacher/profile?id=' . $teacher->id;
     $updateUrl = rtrim($appUrl, '/') . '/teacher/update';
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
 
     if ($status === 'verified') {
-        $subject = "🎉 Congratulations! Your Educator Profile is Now Verified on MwalimuLink";
+        $subject = "🎉 Congratulations! Your Teacher Profile is Now Verified on MwalimuLink";
         $htmlBody = "
         <div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;\">
             <div style=\"background: #0f766e; padding: 24px 30px; text-align: center;\">
                 <h1 style=\"color: #ffffff; margin: 0; font-size: 1.4rem; font-weight: 700;\">MwalimuLink</h1>
-                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Educator Clearance & Verification</p>
+                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Teacher Clearance & Verification</p>
             </div>
             
             <div style=\"padding: 30px;\">
                 <div style=\"display: inline-block; background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; border: 1px solid #86efac;\">
-                    ✓ STATUS: VERIFIED EDUCATOR
+                    ✓ STATUS: VERIFIED TEACHER
                 </div>
                 
                 <h2 style=\"color: #0f172a; font-size: 1.3rem; margin: 0 0 12px;\">Congratulations, " . htmlspecialchars($teacherName) . "!</h2>
@@ -657,7 +684,7 @@ function send_verification_status_email($teacher, $status, $notes = '')
                 <div style=\"background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 18px; margin: 20px 0;\">
                     <h4 style=\"margin: 0 0 8px; color: #166534; font-size: 0.95rem;\">🌟 Your Profile is Now Upgraded:</h4>
                     <ul style=\"margin: 0; padding-left: 20px; color: #15803d; font-size: 0.88rem; line-height: 1.6;\">
-                        <li><strong>Verified Educator ✓</strong> badge is now active on your public profile.</li>
+                        <li><strong>Verified Teacher ✓</strong> badge is now active on your public profile.</li>
                         <li>Your CV gets <strong>Priority Candidate Ranking</strong> in school search filters.</li>
                         <li>Hiring headteachers and school HRs can instantly verify your clearance standing.</li>
                     </ul>
@@ -685,7 +712,7 @@ function send_verification_status_email($teacher, $status, $notes = '')
         <div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;\">
             <div style=\"background: #0f766e; padding: 24px 30px; text-align: center;\">
                 <h1 style=\"color: #ffffff; margin: 0; font-size: 1.4rem; font-weight: 700;\">MwalimuLink</h1>
-                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Educator Clearance & Verification</p>
+                <p style=\"color: #ccfbf1; margin: 6px 0 0; font-size: 0.85rem;\">Teacher Clearance & Verification</p>
             </div>
             
             <div style=\"padding: 30px;\">
@@ -725,7 +752,7 @@ function send_verification_status_email($teacher, $status, $notes = '')
 }
 
 /**
- * Dispatch notification email to school when an educator applies for a job
+ * Dispatch notification email to school when a teacher applies for a job
  */
 function send_job_application_notification_email($school, $job, $teacher, $application)
 {
@@ -736,11 +763,11 @@ function send_job_application_notification_email($school, $job, $teacher, $appli
     $applicantsUrl = "{$appUrl}/school/applicants?job_id=" . ($job->id ?? 0);
     $teacherProfileUrl = "{$appUrl}/teacher/profile?teacher_id=" . ($teacher->id ?? 0);
     $schoolName = $school->name ?: 'School Administration';
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
     $jobTitle = $job->title ?: 'Teaching Vacancy';
 
     $isVerified = ($teacher->verification_status === 'verified');
-    $badgeText = $isVerified ? '✓ Verified Educator (Police Clearance Authenticated)' : 'Clearance Pending';
+    $badgeText = $isVerified ? '✓ Verified Teacher (Police Clearance Authenticated)' : 'Clearance Pending';
     $badgeColor = $isVerified ? '#166534' : '#854d0e';
     $badgeBg = $isVerified ? '#dcfce7' : '#fef9c3';
 
@@ -769,7 +796,7 @@ function send_job_application_notification_email($school, $job, $teacher, $appli
         <div style=\"padding: 28px;\">
             <h2 style=\"color: #0f172a; font-size: 1.25rem; margin: 0 0 10px;\">New Candidate Received!</h2>
             <p style=\"color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px;\">
-                Hello <strong>" . htmlspecialchars($schoolName) . "</strong>, an educator has just submitted an application for your active vacancy: <strong>" . htmlspecialchars($jobTitle) . "</strong>.
+                Hello <strong>" . htmlspecialchars($schoolName) . "</strong>, a teacher has just submitted an application for your active vacancy: <strong>" . htmlspecialchars($jobTitle) . "</strong>.
             </p>
 
             <div style=\"display: inline-block; background: {$badgeBg}; color: {$badgeColor}; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 16px; margin-bottom: 16px;\">
@@ -818,11 +845,11 @@ function send_external_job_dispatch_email($targetEmail, $companyName, $job, $tea
     $appUrl = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
     $teacherProfileUrl = "{$appUrl}/teacher/profile?teacher_id=" . ($teacher->id ?? 0);
     $companyName = $companyName ?: ($job->company_name ?: 'Hiring Team');
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
     $jobTitle = $job->title ?: 'Teaching Position';
 
     $isVerified = ($teacher->verification_status === 'verified');
-    $badgeText = $isVerified ? '✓ Verified Educator (TSC & Background Authenticated)' : 'MwalimuLink Registered Educator';
+    $badgeText = $isVerified ? '✓ Verified Teacher (TSC & Background Authenticated)' : 'MwalimuLink Registered Teacher';
     $badgeColor = $isVerified ? '#166534' : '#0369a1';
     $badgeBg = $isVerified ? '#dcfce7' : '#e0f2fe';
 
@@ -846,11 +873,11 @@ function send_external_job_dispatch_email($targetEmail, $companyName, $job, $tea
            </div>"
         : "";
 
-    $subject = "Application for {$jobTitle}: {$teacherName} (MwalimuLink Verified Educator)";
+    $subject = "Application for {$jobTitle}: {$teacherName} (MwalimuLink Verified Teacher)";
     $htmlBody = "
     <div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;\">
         <div style=\"background: #0f766e; padding: 22px 28px; text-align: center;\">
-            <h1 style=\"color: #ffffff; margin: 0; font-size: 1.35rem; font-weight: 700;\">MwalimuLink Educator Application</h1>
+            <h1 style=\"color: #ffffff; margin: 0; font-size: 1.35rem; font-weight: 700;\">MwalimuLink Teacher Application</h1>
             <p style=\"color: #ccfbf1; margin: 4px 0 0; font-size: 0.84rem;\">Candidate Dispatch & Direct Application</p>
         </div>
 
@@ -858,7 +885,7 @@ function send_external_job_dispatch_email($targetEmail, $companyName, $job, $tea
             <h2 style=\"color: #0f172a; font-size: 1.25rem; margin: 0 0 10px;\">New Application for {$jobTitle}</h2>
             <p style=\"color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px;\">
                 Dear <strong>" . htmlspecialchars($companyName) . " Hiring Team</strong>,<br>
-                Please find below an official educator application submitted by <strong>" . htmlspecialchars($teacherName) . "</strong> via MwalimuLink.
+                Please find below an official teacher application submitted by <strong>" . htmlspecialchars($teacherName) . "</strong> via MwalimuLink.
             </p>
 
             <div style=\"display: inline-block; background: {$badgeBg}; color: {$badgeColor}; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 16px; margin-bottom: 16px;\">
@@ -881,7 +908,7 @@ function send_external_job_dispatch_email($targetEmail, $companyName, $job, $tea
 
             <div style=\"text-align: center; margin: 26px 0 18px;\">
                 <a href=\"{$teacherProfileUrl}\" style=\"display: inline-block; background: #0f766e; color: #ffffff !important; font-weight: 700; font-size: 0.92rem; padding: 12px 28px; border-radius: 6px; text-decoration: none; box-shadow: 0 2px 4px rgba(15,118,110,0.2);\">
-                    View Complete Verified Educator Profile & CV →
+                    View Complete Verified Teacher Profile & CV →
                 </a>
             </div>
 
@@ -891,11 +918,11 @@ function send_external_job_dispatch_email($targetEmail, $companyName, $job, $tea
         </div>
 
         <div style=\"background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 14px 28px; text-align: center; font-size: 0.75rem; color: #94a3b8;\">
-            <p style=\"margin: 0;\">MwalimuLink &bull; Kenya's #1 Educator Placement & Verification Platform &bull; Nairobi, Kenya</p>
+            <p style=\"margin: 0;\">MwalimuLink &bull; Kenya's #1 Teacher Placement & Verification Platform &bull; Nairobi, Kenya</p>
         </div>
     </div>";
 
-    // Set Reply-To as the candidate teacher so HR replies directly to the educator
+    // Set Reply-To as the candidate teacher so HR replies directly to the teacher
     return send_system_email($targetEmail, $companyName, $subject, $htmlBody, $teacher->email, $teacher->name);
 }
 
@@ -909,7 +936,7 @@ function send_interview_invite_email($teacher, $school, $job, $messageContent, $
 
     $appUrl = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
     $applicationsUrl = "{$appUrl}/teacher/applications";
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
     $schoolName = $school->name ?: 'School Administration';
     $jobTitle = $job->title ?: 'Teaching Position';
 
@@ -986,7 +1013,7 @@ function send_application_regret_email($teacher, $school, $job, $customMessage =
         return false;
 
     $appUrl = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
     $schoolName = $school->name ?: 'School Administration';
     $jobTitle = $job->title ?: 'Teaching Position';
 
@@ -1032,7 +1059,7 @@ function send_teacher_reply_email($school, $teacher, $job, $replyContent)
 
     $appUrl = rtrim(env('APP_URL', 'http://localhost:8000'), '/');
     $applicantsUrl = "{$appUrl}/school/applicants?job_id=" . ($job->id ?? 0);
-    $teacherName = $teacher->name ?: 'Educator';
+    $teacherName = $teacher->name ?: 'Teacher';
     $schoolName = $school->name ?: 'School Administration';
     $jobTitle = $job->title ?: 'Teaching Position';
 
@@ -1091,7 +1118,7 @@ function send_staff_invitation_email($school, $recipientEmail, $roleTitle, $empl
         $actionUrl = "{$appUrl}/register/teacher?invite_token={$token}&email=" . urlencode($recipientEmail);
         $subject = "🎓 Faculty Appointment Invitation from {$schoolName}";
         $actionText = "Create Account & Accept Appointment →";
-        $instruction = "<strong>" . htmlspecialchars($schoolName) . "</strong> has selected you to join their faculty as <strong>" . htmlspecialchars($role) . "</strong> (" . htmlspecialchars($type) . ") on MwalimuLink.<br><br>Please create your MwalimuLink educator account to activate your verified profile and link directly to " . htmlspecialchars($schoolName) . ".";
+        $instruction = "<strong>" . htmlspecialchars($schoolName) . "</strong> has selected you to join their faculty as <strong>" . htmlspecialchars($role) . "</strong> (" . htmlspecialchars($type) . ") on MwalimuLink.<br><br>Please create your MwalimuLink teacher account to activate your verified profile and link directly to " . htmlspecialchars($schoolName) . ".";
     }
 
     $htmlBody = "
@@ -1202,7 +1229,10 @@ function get_setting($key, $default = null)
                 if ($key === 'payment_currency' && (empty($val) || is_numeric($val) || strlen(trim($val)) < 2)) {
                     $val = 'KES';
                     $setting->setting_value = 'KES';
-                    try { R::store($setting); } catch (\Throwable $e) {}
+                    try {
+                        R::store($setting);
+                    } catch (\Throwable $e) {
+                    }
                 }
                 $_MWALIMU_SETTINGS_CACHE[$key] = $val;
                 return $val;
@@ -1213,7 +1243,7 @@ function get_setting($key, $default = null)
     }
 
     $finalDefault = $default;
-    if ($key === 'payment_currency' && (empty($finalDefault) || is_numeric($finalDefault) || strlen(trim((string)$finalDefault)) < 2)) {
+    if ($key === 'payment_currency' && (empty($finalDefault) || is_numeric($finalDefault) || strlen(trim((string) $finalDefault)) < 2)) {
         $finalDefault = 'KES';
     }
 
@@ -1722,7 +1752,7 @@ function init_forum_and_messaging_schema()
             [
                 'name' => 'General Chat',
                 'slug' => 'general-chat',
-                'description' => 'General educator discussions, daily advice, wellness, and community networking.',
+                'description' => 'General teacher discussions, daily advice, wellness, and community networking.',
                 'icon' => 'fa-comments',
                 'sort_order' => 1
             ],
@@ -1774,7 +1804,7 @@ function init_forum_and_messaging_schema()
 
         // Migrate legacy category slug if present
         try {
-            R::exec("UPDATE forumcategory SET name = 'General Chat', slug = 'general-chat', description = 'General educator discussions, daily advice, wellness, and community networking.' WHERE slug = 'staffroom-lounge'");
+            R::exec("UPDATE forumcategory SET name = 'General Chat', slug = 'general-chat', description = 'General teacher discussions, daily advice, wellness, and community networking.' WHERE slug = 'staffroom-lounge'");
         } catch (\Throwable $ignored) {
         }
     } catch (\Throwable $e) {
@@ -1835,7 +1865,7 @@ function teacher_can_view_profile($viewerUser, $teacherBean)
 function forum_get_author_display($userId, $userRole = 'teacher')
 {
     $default = [
-        'display_name' => 'Educator',
+        'display_name' => 'Teacher',
         'sub_text' => 'Teacher',
         'county' => 'Kenya',
         'is_private' => 1,
@@ -1879,12 +1909,12 @@ function forum_get_author_display($userId, $userRole = 'teacher')
                 $isPrivate = in_array($teacher->profile_visibility ?? 'schools_only', ['schools_only', 'private']);
 
                 // Display name: use alias if set, otherwise formatted name
-                $name = !empty($teacher->forum_alias) ? $teacher->forum_alias : ($teacher->name ?: 'Educator');
+                $name = !empty($teacher->forum_alias) ? $teacher->forum_alias : ($teacher->name ?: 'Teacher');
                 $initial = strtoupper(substr($name, 0, 1));
 
                 return [
                     'display_name' => $name,
-                    'sub_text' => $teacher->teaching_subjects ?: ($teacher->qualification ?: 'Educator'),
+                    'sub_text' => $teacher->teaching_subjects ?: ($teacher->qualification ?: 'Teacher'),
                     'county' => $teacher->county ?: 'Kenya',
                     'is_private' => $isPrivate ? 1 : 0,
                     'initial' => $initial,
